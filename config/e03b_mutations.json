@@ -1,0 +1,13 @@
+{
+  "experiment": "E03b",
+  "panel_source": "config/e03a_pathway_modules.json",
+  "feature_scope": "Mapped E03a core panel genes, separate hotspot and damaging binary calls",
+  "mutation_encoding": "0=no called mutation in matrix category; 1/2=presence; missing is not zero",
+  "min_training_positive": 3,
+  "min_training_negative": 3,
+  "max_genes": 1000,
+  "minimum_training_observed_fraction": 0.8,
+  "alpha_grid": [0.1, 1, 10, 100, 1000, 10000],
+  "outer_folds": 5,
+  "clip_predictions": false
+}

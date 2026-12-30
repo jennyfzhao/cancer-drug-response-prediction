@@ -1,0 +1,1788 @@
+{
+  "experiment": "E03b",
+  "partition": "development_only",
+  "config": {
+    "experiment": "E03b",
+    "panel_source": "config/e03a_pathway_modules.json",
+    "feature_scope": "Mapped E03a core panel genes, separate hotspot and damaging binary calls",
+    "mutation_encoding": "0=no called mutation in matrix category; 1/2=presence; missing is not zero",
+    "min_training_positive": 3,
+    "min_training_negative": 3,
+    "max_genes": 1000,
+    "minimum_training_observed_fraction": 0.8,
+    "alpha_grid": [
+      0.1,
+      1,
+      10,
+      100,
+      1000,
+      10000
+    ],
+    "outer_folds": 5,
+    "clip_predictions": false
+  },
+  "assignment_sha256": "0c3fa456b997e1ddb35e16ab55675a69016c9f29d1cd82d33780294b0987c640",
+  "development_sha256": "47c3c985b188473cb7737489ce2500278ceb04b14f1da4b5879aa538f0997ece",
+  "mutation_input_manifest": {
+    "hotspot": {
+      "path": "data/raw/depmap_26q3/OmicsSomaticMutationsMatrixHotspot.csv",
+      "bytes": 2701956,
+      "sha256": "0cbdacdce2355d2dd600d3741a36ae093dbe77d7bee44bde97411b1e96973058"
+    },
+    "damaging": {
+      "path": "data/raw/depmap_26q3/OmicsSomaticMutationsMatrixDamaging.csv",
+      "bytes": 300957482,
+      "sha256": "736b7a82b4d1f234dc597a409d104186c282f01b0caa56365c27ff987ae49e20"
+    },
+    "profiles": {
+      "path": "data/raw/depmap_26q3/OmicsProfiles.csv",
+      "bytes": 882568,
+      "sha256": "4241e537f0b23139c0e525b4d78fb53ee65c5507771a33e2cd5debd78f7179ea"
+    }
+  },
+  "profile_types": {
+    "wgs": 321,
+    "wes": 33
+  },
+  "coverage": {
+    "hotspot": {
+      "matrix_gene_count": 165,
+      "unknown_entrez_gene_columns": 0,
+      "mapped_panel_genes": [
+        "KRAS (3845)",
+        "NRAS (4893)",
+        "HRAS (3265)",
+        "BRAF (673)",
+        "RAF1 (5894)",
+        "MAP2K1 (5604)",
+        "PIK3CA (5290)",
+        "PIK3CB (5291)",
+        "PIK3CD (5293)",
+        "PIK3R1 (5295)",
+        "AKT1 (207)",
+        "MTOR (2475)",
+        "PTEN (5728)",
+        "TSC2 (7249)"
+      ],
+      "absent_panel_genes": [
+        "ARAF (369)",
+        "MAP2K2 (5605)",
+        "MAPK1 (5594)",
+        "MAPK3 (5595)",
+        "PIK3R2 (5296)",
+        "PIK3R3 (8503)",
+        "AKT2 (208)",
+        "AKT3 (10000)",
+        "RPTOR (57521)",
+        "RHEB (6009)",
+        "MLST8 (64223)",
+        "RPS6KB1 (6198)",
+        "EIF4EBP1 (1978)",
+        "TSC1 (7248)"
+      ],
+      "default_models": 354,
+      "missing_profile_models": 0,
+      "genotype_counts_development": {
+        "0": 57695,
+        "2": 298,
+        "1": 417
+      }
+    },
+    "damaging": {
+      "matrix_gene_count": 19732,
+      "unknown_entrez_gene_columns": 75,
+      "mapped_panel_genes": [
+        "KRAS (3845)",
+        "NRAS (4893)",
+        "HRAS (3265)",
+        "ARAF (369)",
+        "BRAF (673)",
+        "RAF1 (5894)",
+        "MAP2K1 (5604)",
+        "MAPK1 (5594)",
+        "MAPK3 (5595)",
+        "PIK3CA (5290)",
+        "PIK3CB (5291)",
+        "PIK3CD (5293)",
+        "PIK3R1 (5295)",
+        "PIK3R2 (5296)",
+        "PIK3R3 (8503)",
+        "AKT1 (207)",
+        "AKT2 (208)",
+        "AKT3 (10000)",
+        "MTOR (2475)",
+        "RPTOR (57521)",
+        "RHEB (6009)",
+        "MLST8 (64223)",
+        "RPS6KB1 (6198)",
+        "PTEN (5728)",
+        "TSC1 (7248)",
+        "TSC2 (7249)"
+      ],
+      "absent_panel_genes": [
+        "MAP2K2 (5605)",
+        "EIF4EBP1 (1978)"
+      ],
+      "default_models": 354,
+      "missing_profile_models": 0,
+      "genotype_counts_development": {
+        "1": 29622,
+        "0": 6952407,
+        "2": 3099
+      }
+    },
+    "matched_models": 354
+  },
+  "panel_feature_presence_counts": {
+    "hotspot:KRAS (3845)": 73,
+    "hotspot:NRAS (4893)": 17,
+    "hotspot:HRAS (3265)": 6,
+    "hotspot:BRAF (673)": 36,
+    "hotspot:RAF1 (5894)": 0,
+    "hotspot:MAP2K1 (5604)": 1,
+    "hotspot:PIK3CA (5290)": 50,
+    "hotspot:PIK3CB (5291)": 1,
+    "hotspot:PIK3CD (5293)": 0,
+    "hotspot:PIK3R1 (5295)": 10,
+    "hotspot:AKT1 (207)": 1,
+    "hotspot:MTOR (2475)": 1,
+    "hotspot:PTEN (5728)": 18,
+    "hotspot:TSC2 (7249)": 2,
+    "damaging:KRAS (3845)": 0,
+    "damaging:NRAS (4893)": 1,
+    "damaging:HRAS (3265)": 0,
+    "damaging:ARAF (369)": 3,
+    "damaging:BRAF (673)": 7,
+    "damaging:RAF1 (5894)": 2,
+    "damaging:MAP2K1 (5604)": 1,
+    "damaging:MAPK1 (5594)": 0,
+    "damaging:MAPK3 (5595)": 3,
+    "damaging:PIK3CA (5290)": 1,
+    "damaging:PIK3CB (5291)": 6,
+    "damaging:PIK3CD (5293)": 3,
+    "damaging:PIK3R1 (5295)": 17,
+    "damaging:PIK3R2 (5296)": 1,
+    "damaging:PIK3R3 (8503)": 4,
+    "damaging:AKT1 (207)": 0,
+    "damaging:AKT2 (208)": 0,
+    "damaging:AKT3 (10000)": 0,
+    "damaging:MTOR (2475)": 6,
+    "damaging:RPTOR (57521)": 3,
+    "damaging:RHEB (6009)": 0,
+    "damaging:MLST8 (64223)": 1,
+    "damaging:RPS6KB1 (6198)": 0,
+    "damaging:PTEN (5728)": 45,
+    "damaging:TSC1 (7248)": 3,
+    "damaging:TSC2 (7249)": 6
+  },
+  "experiments": {
+    "primary": {
+      "minimum_curve_r2": null,
+      "models": 354,
+      "groups": 349,
+      "pooled_metrics": {
+        "mean": {
+          "n": 354,
+          "rmse": 0.20325162571994743,
+          "mae": 0.17660556855245568,
+          "r2": -0.008790793610710335,
+          "spearman": -0.11506204272170167
+        },
+        "lineage": {
+          "n": 354,
+          "rmse": 0.1822601884011944,
+          "mae": 0.1458914823674427,
+          "r2": 0.1888210283186056,
+          "spearman": 0.40913214081506766
+        },
+        "mutation": {
+          "n": 354,
+          "rmse": 0.18514338872313924,
+          "mae": 0.1561800302389615,
+          "r2": 0.16295371924216695,
+          "spearman": 0.37345816104085017
+        },
+        "lineage_plus_mutation": {
+          "n": 354,
+          "rmse": 0.18519108693833491,
+          "mae": 0.1469628610889249,
+          "r2": 0.16252236971473466,
+          "spearman": 0.4257040635780342
+        },
+        "expression_plus_mutation": {
+          "n": 354,
+          "rmse": 0.15549138985425537,
+          "mae": 0.12314134490547467,
+          "r2": 0.4096008206819506,
+          "spearman": 0.6359799997139098
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 354,
+          "rmse": 0.1605380710577768,
+          "mae": 0.12709477606465688,
+          "r2": 0.3706544945852326,
+          "spearman": 0.6007071766272045
+        }
+      },
+      "improvement_over_lineage_rmse": {
+        "mutation": -0.0028832003219448343,
+        "lineage_plus_mutation": -0.002930898537140514,
+        "expression_plus_mutation": 0.026768798546939032,
+        "lineage_plus_expression_plus_mutation": 0.021722117343417613
+      },
+      "conditional_paired_bootstrap": {
+        "mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            -0.014373638345851708,
+            0.00883080239782138
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            -0.020061842914430063,
+            -0.0007875838581766012
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "lineage_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            -0.008168943437305015,
+            0.002083635113475454
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            -0.005693251057153282,
+            0.003522482050054167
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "expression_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            0.017619313502828193,
+            0.03643516203667616
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            0.014760754883321245,
+            0.030794397377952386
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            0.014239624198927223,
+            0.029990110575101498
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            0.011765537432562178,
+            0.025959454574584782
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_n": 283,
+          "validation_n": 71,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 100,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.1875408071293086,
+              "1": 0.1874866648344882,
+              "10": 0.187067035330439,
+              "100": 0.18774211896369083,
+              "1000": 0.1990416996853761,
+              "10000": 0.2049625979352831
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.18480257907474515,
+              "1": 0.18473530024272053,
+              "10": 0.18415433967083925,
+              "100": 0.18235127988832842,
+              "1000": 0.1842778878031977,
+              "10000": 0.18565809502984426
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.17519902006048657,
+              "1": 0.17505385631288964,
+              "10": 0.17372647953371154,
+              "100": 0.16691063351469881,
+              "1000": 0.1633198516638201,
+              "10000": 0.17899217130961972
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.1813676724039491,
+              "1": 0.18128687103421254,
+              "10": 0.18052399066874827,
+              "100": 0.17572881568706727,
+              "1000": 0.16980107058110624,
+              "10000": 0.17624599770813643
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 71,
+              "rmse": 0.17879081344157188,
+              "mae": 0.14575802632220514,
+              "r2": 0.1516408463676734,
+              "spearman": 0.40088808132875314
+            },
+            "lineage_plus_mutation": {
+              "n": 71,
+              "rmse": 0.16797754079590108,
+              "mae": 0.1331874142855244,
+              "r2": 0.25115525357043744,
+              "spearman": 0.5406101982707643
+            },
+            "expression_plus_mutation": {
+              "n": 71,
+              "rmse": 0.14157388578611935,
+              "mae": 0.1102023182590716,
+              "r2": 0.4680685673095083,
+              "spearman": 0.7087089872988422
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 71,
+              "rmse": 0.1454113744045187,
+              "mae": 0.11391347182694003,
+              "r2": 0.4388407730519568,
+              "spearman": 0.6600901587363134
+            }
+          },
+          "combined_selected_feature_count": 1016,
+          "mutation_feature_count": 16
+        },
+        {
+          "fold": 1,
+          "train_n": 283,
+          "validation_n": 71,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 10,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.18344537800401456,
+              "1": 0.1834011899703439,
+              "10": 0.1830951010778534,
+              "100": 0.18513710804967104,
+              "1000": 0.19967455198087425,
+              "10000": 0.2061398198021475
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.17544455178907312,
+              "1": 0.17540878464198412,
+              "10": 0.17513711199775125,
+              "100": 0.17547618074184262,
+              "1000": 0.18059800757576483,
+              "10000": 0.1827905068372471
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.1676023371613891,
+              "1": 0.16744415981924135,
+              "10": 0.1660031812704262,
+              "100": 0.15892767635236157,
+              "1000": 0.15747891866715244,
+              "10000": 0.17705527745414526
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.17283803503030765,
+              "1": 0.17273771087402262,
+              "10": 0.17179404768724632,
+              "100": 0.1660606883533356,
+              "1000": 0.16079824667230058,
+              "10000": 0.17114063898105278
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 71,
+              "rmse": 0.1859827762827274,
+              "mae": 0.16033219305698224,
+              "r2": -0.06430919819638459,
+              "spearman": 0.18458346745839924
+            },
+            "lineage_plus_mutation": {
+              "n": 71,
+              "rmse": 0.19935531273263596,
+              "mae": 0.16178189725409703,
+              "r2": -0.22286352291260192,
+              "spearman": 0.26976542242501517
+            },
+            "expression_plus_mutation": {
+              "n": 71,
+              "rmse": 0.15331193917359953,
+              "mae": 0.1261988146882062,
+              "r2": 0.2767735240823178,
+              "spearman": 0.5704074769189796
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 71,
+              "rmse": 0.16711234126412103,
+              "mae": 0.1378696291180354,
+              "r2": 0.14071068751685112,
+              "spearman": 0.4593321642516435
+            }
+          },
+          "combined_selected_feature_count": 1015,
+          "mutation_feature_count": 15
+        },
+        {
+          "fold": 2,
+          "train_n": 283,
+          "validation_n": 71,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 10,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.18678305798461284,
+              "1": 0.18674970592277235,
+              "10": 0.18651475241198345,
+              "100": 0.1878014900453572,
+              "1000": 0.19759764318820822,
+              "10000": 0.20186921753981757
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.18179850419933027,
+              "1": 0.18178047616774834,
+              "10": 0.18166240456076266,
+              "100": 0.1823748632842333,
+              "1000": 0.18623012251206222,
+              "10000": 0.1877538882452793
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.17861459392648998,
+              "1": 0.17841799608734338,
+              "10": 0.17661361643889226,
+              "100": 0.16706782067926165,
+              "1000": 0.1593259599684865,
+              "10000": 0.17511491582040378
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.18535018891795588,
+              "1": 0.1852393924216537,
+              "10": 0.18419006666024382,
+              "100": 0.17738848268469873,
+              "1000": 0.16743836409014473,
+              "10000": 0.17551697861401858
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 71,
+              "rmse": 0.18460633255174305,
+              "mae": 0.15399998252865527,
+              "r2": 0.20131158467564314,
+              "spearman": 0.3817104807811672
+            },
+            "lineage_plus_mutation": {
+              "n": 71,
+              "rmse": 0.18151532796360828,
+              "mae": 0.14221417286209107,
+              "r2": 0.22783376779144981,
+              "spearman": 0.4300669838791072
+            },
+            "expression_plus_mutation": {
+              "n": 71,
+              "rmse": 0.1570235955839499,
+              "mae": 0.13008166256086257,
+              "r2": 0.42215144493556334,
+              "spearman": 0.5930781693221912
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 71,
+              "rmse": 0.1555585220276845,
+              "mae": 0.1276575729683261,
+              "r2": 0.43288411440568286,
+              "spearman": 0.6024264031316667
+            }
+          },
+          "combined_selected_feature_count": 1018,
+          "mutation_feature_count": 18
+        },
+        {
+          "fold": 3,
+          "train_n": 283,
+          "validation_n": 71,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 10000,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.1853963571959983,
+              "1": 0.1853475858153429,
+              "10": 0.18495693185703385,
+              "100": 0.1850534584642477,
+              "1000": 0.193323745831545,
+              "10000": 0.19761417873646517
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.1813042910588467,
+              "1": 0.1812476336482804,
+              "10": 0.18073744259267066,
+              "100": 0.1782978290965138,
+              "1000": 0.1765292418833136,
+              "10000": 0.17649596516003307
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.17433669134099206,
+              "1": 0.174108185969705,
+              "10": 0.17201815071240817,
+              "100": 0.16123843848353775,
+              "1000": 0.1538274521754484,
+              "10000": 0.16909195480626862
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.18277369794619133,
+              "1": 0.18263283527991436,
+              "10": 0.1812950265152668,
+              "100": 0.17250960799564943,
+              "1000": 0.15919244061506738,
+              "10000": 0.16432347894455074
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 71,
+              "rmse": 0.19067271936360886,
+              "mae": 0.1652753519591053,
+              "r2": 0.2501233063477333,
+              "spearman": 0.5461554823242651
+            },
+            "lineage_plus_mutation": {
+              "n": 71,
+              "rmse": 0.20255558022729356,
+              "mae": 0.1656251796020954,
+              "r2": 0.15374517266356114,
+              "spearman": 0.38870584842865535
+            },
+            "expression_plus_mutation": {
+              "n": 71,
+              "rmse": 0.177995424782023,
+              "mae": 0.14201598450810402,
+              "r2": 0.34652283928074934,
+              "spearman": 0.5901912415994224
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 71,
+              "rmse": 0.17977141222634113,
+              "mae": 0.1439408755038987,
+              "r2": 0.3334173660587839,
+              "spearman": 0.5766765929207001
+            }
+          },
+          "combined_selected_feature_count": 1013,
+          "mutation_feature_count": 13
+        },
+        {
+          "fold": 4,
+          "train_n": 284,
+          "validation_n": 70,
+          "alpha": {
+            "mutation": 100,
+            "lineage_plus_mutation": 1000,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.18738964451125714,
+              "1": 0.18731251435524535,
+              "10": 0.18669441661646902,
+              "100": 0.18649712441193314,
+              "1000": 0.1969212998117042,
+              "10000": 0.20236790147952186
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.19254569483931747,
+              "1": 0.19241911791637684,
+              "10": 0.1913139148943089,
+              "100": 0.18704899391835508,
+              "1000": 0.18615569692547757,
+              "10000": 0.186831019629142
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.1715294322002531,
+              "1": 0.17140787338643723,
+              "10": 0.17029718718419462,
+              "100": 0.16458596588229119,
+              "1000": 0.16198151917280473,
+              "10000": 0.1776633466797012
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.17933832482958795,
+              "1": 0.179256905986621,
+              "10": 0.17848642335280265,
+              "100": 0.17353697307309748,
+              "1000": 0.1672543233820222,
+              "10000": 0.175130549828761
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 70,
+              "rmse": 0.1854744404129247,
+              "mae": 0.15552537685770096,
+              "r2": 0.144676639994878,
+              "spearman": 0.39100216733509485
+            },
+            "lineage_plus_mutation": {
+              "n": 70,
+              "rmse": 0.17168350700287915,
+              "mae": 0.131791966874415,
+              "r2": 0.26714282080799345,
+              "spearman": 0.5747517422548776
+            },
+            "expression_plus_mutation": {
+              "n": 70,
+              "rmse": 0.14476184082787122,
+              "mae": 0.10698032450549541,
+              "r2": 0.47896081175614635,
+              "spearman": 0.6984399479146454
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 70,
+              "rmse": 0.15244496825089768,
+              "mae": 0.11187801026096174,
+              "r2": 0.42218557089389386,
+              "spearman": 0.6769514020822754
+            }
+          },
+          "combined_selected_feature_count": 1017,
+          "mutation_feature_count": 17
+        }
+      ],
+      "predictions_outside_0_1": {
+        "mutation": 4,
+        "lineage_plus_mutation": 12,
+        "expression_plus_mutation": 15,
+        "lineage_plus_expression_plus_mutation": 28
+      },
+      "increment_over_matched_expression": {
+        "expression_plus_mutation": {
+          "rmse_improvement": 0.00030840138513538173,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.00030973547770389717,
+              0.0008842542736893402
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.00034841687654476607,
+              0.0009085002195111785
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "rmse_improvement": 4.7535718016716855e-05,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.0005609703277038941,
+              0.0006018367573068922
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.0005310665096014714,
+              0.0007066206925862179
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        }
+      }
+    },
+    "curve_r2_ge_0": {
+      "minimum_curve_r2": 0.0,
+      "models": 313,
+      "groups": 310,
+      "pooled_metrics": {
+        "mean": {
+          "n": 313,
+          "rmse": 0.20584365561002588,
+          "mae": 0.17892966081200778,
+          "r2": -0.008805324572063178,
+          "spearman": -0.11674200623720242
+        },
+        "lineage": {
+          "n": 313,
+          "rmse": 0.1870913463442263,
+          "mae": 0.15149384476194,
+          "r2": 0.16662629284360841,
+          "spearman": 0.42399763979732064
+        },
+        "mutation": {
+          "n": 313,
+          "rmse": 0.18621077627667712,
+          "mae": 0.15859308992857807,
+          "r2": 0.17445259790067236,
+          "spearman": 0.40538280650430153
+        },
+        "lineage_plus_mutation": {
+          "n": 313,
+          "rmse": 0.1843533139257507,
+          "mae": 0.14780595641576588,
+          "r2": 0.1908402126233384,
+          "spearman": 0.4643213189616152
+        },
+        "expression_plus_mutation": {
+          "n": 313,
+          "rmse": 0.15968302014639668,
+          "mae": 0.1273625547732204,
+          "r2": 0.39291448626530767,
+          "spearman": 0.6321210348674714
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 313,
+          "rmse": 0.1656827752815849,
+          "mae": 0.13223222777611432,
+          "r2": 0.3464375154063255,
+          "spearman": 0.5962655907765293
+        }
+      },
+      "improvement_over_lineage_rmse": {
+        "mutation": 0.0008805700675491857,
+        "lineage_plus_mutation": 0.0027380324184756166,
+        "expression_plus_mutation": 0.027408326197829624,
+        "lineage_plus_expression_plus_mutation": 0.021408571062641407
+      },
+      "conditional_paired_bootstrap": {
+        "mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            -0.01185955928476012,
+            0.01464658744991532
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            -0.017833223363650882,
+            0.0033335296999783123
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "lineage_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            -0.0025820786805844076,
+            0.007745843303081129
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            -0.001020864044870766,
+            0.008310501061617091
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "expression_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            0.01795456540123343,
+            0.0372329716604045
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            0.015512523343850806,
+            0.03314164535958346
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            0.013109962971689343,
+            0.02983025796742495
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            0.011648387195477714,
+            0.027003610283250507
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_n": 248,
+          "validation_n": 65,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 100,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.1870166789676381,
+              "1": 0.18699129786950328,
+              "10": 0.18684548476702614,
+              "100": 0.18924471805955764,
+              "1000": 0.20208250762550728,
+              "10000": 0.20754685912575843
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.18596583643522505,
+              "1": 0.18593808455839073,
+              "10": 0.18571577850965051,
+              "100": 0.18565638643992027,
+              "1000": 0.1889230311753917,
+              "10000": 0.1904344291689793
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.18473193019291667,
+              "1": 0.184565554776379,
+              "10": 0.18302604374231887,
+              "100": 0.1744192466077338,
+              "1000": 0.1664609480701195,
+              "10000": 0.18131113710625488
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.1898281726760116,
+              "1": 0.18973383184318846,
+              "10": 0.18883728157214755,
+              "100": 0.18294671663570836,
+              "1000": 0.17478158894143794,
+              "10000": 0.1813994998216385
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 65,
+              "rmse": 0.1768847820520767,
+              "mae": 0.14700752089888164,
+              "r2": 0.19601000465173513,
+              "spearman": 0.4321111448584782
+            },
+            "lineage_plus_mutation": {
+              "n": 65,
+              "rmse": 0.17101370777420852,
+              "mae": 0.13881095046503433,
+              "r2": 0.24849556296301334,
+              "spearman": 0.530137389683224
+            },
+            "expression_plus_mutation": {
+              "n": 65,
+              "rmse": 0.14871828306147236,
+              "mae": 0.11940819091253274,
+              "r2": 0.43167281708480554,
+              "spearman": 0.6916772163237568
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 65,
+              "rmse": 0.14925962756929415,
+              "mae": 0.12094473855975463,
+              "r2": 0.42752778870327535,
+              "spearman": 0.6746931772008105
+            }
+          },
+          "combined_selected_feature_count": 1014,
+          "mutation_feature_count": 14
+        },
+        {
+          "fold": 1,
+          "train_n": 253,
+          "validation_n": 60,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 10,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.18394572123302416,
+              "1": 0.1839121022847089,
+              "10": 0.18372981880785152,
+              "100": 0.1869516294472216,
+              "1000": 0.20186049000954503,
+              "10000": 0.20766132192963202
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.17631128437944443,
+              "1": 0.17630333524658806,
+              "10": 0.17630312605450138,
+              "100": 0.17827003449240306,
+              "1000": 0.18444590809270978,
+              "10000": 0.1865144853988629
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.17521542108977456,
+              "1": 0.17506672303162998,
+              "10": 0.17369952958953988,
+              "100": 0.16641690562076386,
+              "1000": 0.16176049750754354,
+              "10000": 0.1798307842739285
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.18162438393410155,
+              "1": 0.18153036327560937,
+              "10": 0.18063610106746972,
+              "100": 0.17470511977782577,
+              "1000": 0.16615538778868869,
+              "10000": 0.17493630119971146
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 60,
+              "rmse": 0.1901430307212512,
+              "mae": 0.16781317369687745,
+              "r2": -0.026288463466995537,
+              "spearman": 0.2173982938206191
+            },
+            "lineage_plus_mutation": {
+              "n": 60,
+              "rmse": 0.20259310669684882,
+              "mae": 0.1662624328000421,
+              "r2": -0.1650859141279868,
+              "spearman": 0.30403673473717024
+            },
+            "expression_plus_mutation": {
+              "n": 60,
+              "rmse": 0.1571797595967577,
+              "mae": 0.1298595770269444,
+              "r2": 0.2987031897714004,
+              "spearman": 0.5977114822722163
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 60,
+              "rmse": 0.17358007116469643,
+              "mae": 0.1426388488883125,
+              "r2": 0.14471993933061134,
+              "spearman": 0.482161937417218
+            }
+          },
+          "combined_selected_feature_count": 1015,
+          "mutation_feature_count": 15
+        },
+        {
+          "fold": 2,
+          "train_n": 252,
+          "validation_n": 61,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 10,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.1876286307744783,
+              "1": 0.18758860985814996,
+              "10": 0.18732403061024716,
+              "100": 0.18908241397756329,
+              "1000": 0.19963201713013368,
+              "10000": 0.2038806086533929
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.1866880599075873,
+              "1": 0.18665467254788876,
+              "10": 0.1864247693786333,
+              "100": 0.18693902210731864,
+              "1000": 0.19067283995847067,
+              "10000": 0.19214810970413915
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.1794737024869163,
+              "1": 0.17928974169023737,
+              "10": 0.17760046515629535,
+              "100": 0.1686443015955075,
+              "1000": 0.16188159152344161,
+              "10000": 0.1781234480114713
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.19382367492603886,
+              "1": 0.1936998577794423,
+              "10": 0.19252104180583166,
+              "100": 0.1846420658497508,
+              "1000": 0.17262403662974887,
+              "10000": 0.18061072232926328
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 61,
+              "rmse": 0.1839518489557805,
+              "mae": 0.15434828151936614,
+              "r2": 0.24942624585139117,
+              "spearman": 0.5056506332132119
+            },
+            "lineage_plus_mutation": {
+              "n": 61,
+              "rmse": 0.17621396937626782,
+              "mae": 0.1358761274175269,
+              "r2": 0.31124347284745013,
+              "spearman": 0.5532820283263661
+            },
+            "expression_plus_mutation": {
+              "n": 61,
+              "rmse": 0.16236248104973294,
+              "mae": 0.1349159629103061,
+              "r2": 0.41526859805428284,
+              "spearman": 0.6429294204902634
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 61,
+              "rmse": 0.16231902379704047,
+              "mae": 0.13475962610471892,
+              "r2": 0.41558156961583026,
+              "spearman": 0.6340149442507974
+            }
+          },
+          "combined_selected_feature_count": 1015,
+          "mutation_feature_count": 15
+        },
+        {
+          "fold": 3,
+          "train_n": 250,
+          "validation_n": 63,
+          "alpha": {
+            "mutation": 100,
+            "lineage_plus_mutation": 1000,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.1895939431975202,
+              "1": 0.18953099756328762,
+              "10": 0.18902832533391237,
+              "100": 0.18896464211404082,
+              "1000": 0.19699618468222196,
+              "10000": 0.20079987167235172
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.18539812878686285,
+              "1": 0.18534707587938087,
+              "10": 0.18489021706419254,
+              "100": 0.18281329596829865,
+              "1000": 0.18192140451115948,
+              "10000": 0.18222193500029982
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.1743647449126211,
+              "1": 0.17417489461325908,
+              "10": 0.17242929747207072,
+              "100": 0.1631344328041918,
+              "1000": 0.15652996109870648,
+              "10000": 0.17243113341767136
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.1802963753489974,
+              "1": 0.18018228105468742,
+              "10": 0.17909654316844986,
+              "100": 0.1718674602656878,
+              "1000": 0.1611667310155305,
+              "10000": 0.16858167514084654
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 63,
+              "rmse": 0.19369837881557814,
+              "mae": 0.16993606882782852,
+              "r2": 0.2164492497982733,
+              "spearman": 0.5621966892248667
+            },
+            "lineage_plus_mutation": {
+              "n": 63,
+              "rmse": 0.19847290986223384,
+              "mae": 0.16187017406452225,
+              "r2": 0.17734520551379185,
+              "spearman": 0.4389053139267724
+            },
+            "expression_plus_mutation": {
+              "n": 63,
+              "rmse": 0.18273574007419438,
+              "mae": 0.14451138871964242,
+              "r2": 0.3026317802619176,
+              "spearman": 0.5613802236566422
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 63,
+              "rmse": 0.18592855883155696,
+              "mae": 0.1483008687556389,
+              "r2": 0.27804959381875183,
+              "spearman": 0.5626487141459372
+            }
+          },
+          "combined_selected_feature_count": 1013,
+          "mutation_feature_count": 13
+        },
+        {
+          "fold": 4,
+          "train_n": 249,
+          "validation_n": 64,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 100,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.18657450154645072,
+              "1": 0.18654135337604122,
+              "10": 0.1863623462833051,
+              "100": 0.1889534833552117,
+              "1000": 0.20141945415299095,
+              "10000": 0.20655014134295546
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.1892983642413826,
+              "1": 0.1892232441207243,
+              "10": 0.18863134001577533,
+              "100": 0.18762261067140054,
+              "1000": 0.19006213667810817,
+              "10000": 0.19128641715232514
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.1807208982512735,
+              "1": 0.18060090186721023,
+              "10": 0.17948631486452846,
+              "100": 0.1730826204322736,
+              "1000": 0.167402251319039,
+              "10000": 0.1819851508583775
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.18797347248442728,
+              "1": 0.18788999979083704,
+              "10": 0.18709293290750886,
+              "100": 0.18163704681946813,
+              "1000": 0.17273124219831087,
+              "10000": 0.17951931831791387
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 64,
+              "rmse": 0.18634102961158083,
+              "mae": 0.1545959431026633,
+              "r2": 0.12074631044913786,
+              "spearman": 0.35878579003543004
+            },
+            "lineage_plus_mutation": {
+              "n": 64,
+              "rmse": 0.17222160716377682,
+              "mae": 0.13716471674017067,
+              "r2": 0.24894370033858093,
+              "spearman": 0.5308109911927109
+            },
+            "expression_plus_mutation": {
+              "n": 64,
+              "rmse": 0.14520280274393596,
+              "mae": 0.1090200216596961,
+              "r2": 0.46611561801320056,
+              "spearman": 0.6950761920316196
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 64,
+              "rmse": 0.15568018695524108,
+              "mae": 0.11571338172262312,
+              "r2": 0.38628900119763365,
+              "spearman": 0.6492246437874803
+            }
+          },
+          "combined_selected_feature_count": 1016,
+          "mutation_feature_count": 16
+        }
+      ],
+      "predictions_outside_0_1": {
+        "mutation": 1,
+        "lineage_plus_mutation": 3,
+        "expression_plus_mutation": 7,
+        "lineage_plus_expression_plus_mutation": 18
+      },
+      "increment_over_matched_expression": {
+        "expression_plus_mutation": {
+          "rmse_improvement": 0.00036991588136284226,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.00020874773559625414,
+              0.0009414328458826344
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.00024669296923613456,
+              0.0009226705811404282
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "rmse_improvement": 4.95632572301008e-05,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.00047729994947548623,
+              0.0005672828409462496
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.0006501673206081573,
+              0.0005546450548606467
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        }
+      }
+    },
+    "curve_r2_ge_0.5": {
+      "minimum_curve_r2": 0.5,
+      "models": 146,
+      "groups": 145,
+      "pooled_metrics": {
+        "mean": {
+          "n": 146,
+          "rmse": 0.19588712589667284,
+          "mae": 0.16231775353193925,
+          "r2": -0.0005610895869718746,
+          "spearman": -0.0297170368245816
+        },
+        "lineage": {
+          "n": 146,
+          "rmse": 0.20471433253485016,
+          "mae": 0.16002040178421081,
+          "r2": -0.09276888541966843,
+          "spearman": 0.21939810070828286
+        },
+        "mutation": {
+          "n": 146,
+          "rmse": 0.19216489475393794,
+          "mae": 0.1601774562856116,
+          "r2": 0.037102794880508605,
+          "spearman": 0.3042365482694873
+        },
+        "lineage_plus_mutation": {
+          "n": 146,
+          "rmse": 0.20286715099932642,
+          "mae": 0.1603346845938479,
+          "r2": -0.07313727867427833,
+          "spearman": 0.26084801530006574
+        },
+        "expression_plus_mutation": {
+          "n": 146,
+          "rmse": 0.16835759745627155,
+          "mae": 0.14085926115398917,
+          "r2": 0.2609101120361542,
+          "spearman": 0.48889608450178607
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 146,
+          "rmse": 0.19136110961366073,
+          "mae": 0.15529333200576664,
+          "r2": 0.04514113929687147,
+          "spearman": 0.36982592015911353
+        }
+      },
+      "improvement_over_lineage_rmse": {
+        "mutation": 0.01254943778091222,
+        "lineage_plus_mutation": 0.0018471815355237398,
+        "expression_plus_mutation": 0.03635673507857862,
+        "lineage_plus_expression_plus_mutation": 0.013353222921189428
+      },
+      "conditional_paired_bootstrap": {
+        "mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            -0.011222435437661344,
+            0.03598781314703055
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            -0.019320174419954133,
+            0.019426462564167635
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "lineage_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            -0.0081445405604145,
+            0.012008748070891365
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            -0.008594376627368092,
+            0.0074877363965524715
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "expression_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            0.015434792258921092,
+            0.05576084054007907
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            0.0034111547028321345,
+            0.0342453148751526
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "replicates": 2000,
+          "seed": 42,
+          "rmse_improvement_95pct_percentile_interval": [
+            -0.0015412875556893879,
+            0.02775280074134671
+          ],
+          "mae_improvement_95pct_percentile_interval": [
+            -0.009079755272929918,
+            0.018842222544943436
+          ],
+          "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "train_n": 116,
+          "validation_n": 30,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 10,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 100
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.19039096996417995,
+              "1": 0.19015723926953526,
+              "10": 0.1886303145462546,
+              "100": 0.1887749802171451,
+              "1000": 0.19460128915179456,
+              "10000": 0.1962177213020186
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.2082149789971243,
+              "1": 0.20808241562288105,
+              "10": 0.20724114936755944,
+              "100": 0.20801671372372543,
+              "1000": 0.21181312315277148,
+              "10000": 0.21273011626647134
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.17583234071882972,
+              "1": 0.17577709106586628,
+              "10": 0.17526346750493366,
+              "100": 0.17241007777336145,
+              "1000": 0.1721640171113639,
+              "10000": 0.1852524336895964
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.197876658738293,
+              "1": 0.19785919024055734,
+              "10": 0.1976920516485732,
+              "100": 0.1965816082539827,
+              "1000": 0.19724675103713274,
+              "10000": 0.20658090272819496
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 30,
+              "rmse": 0.19750366326776983,
+              "mae": 0.15247482835354884,
+              "r2": -0.03774098390260483,
+              "spearman": 0.3703957064036278
+            },
+            "lineage_plus_mutation": {
+              "n": 30,
+              "rmse": 0.1790464689435754,
+              "mae": 0.1377101348809522,
+              "r2": 0.14715485923566496,
+              "spearman": 0.46060284081993863
+            },
+            "expression_plus_mutation": {
+              "n": 30,
+              "rmse": 0.16136091591116788,
+              "mae": 0.13300523586473947,
+              "r2": 0.3073156765385595,
+              "spearman": 0.5559023491342562
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 30,
+              "rmse": 0.17279428631702923,
+              "mae": 0.13789452820349382,
+              "r2": 0.20567649514656194,
+              "spearman": 0.5706016900969408
+            }
+          },
+          "combined_selected_feature_count": 1010,
+          "mutation_feature_count": 10
+        },
+        {
+          "fold": 1,
+          "train_n": 121,
+          "validation_n": 25,
+          "alpha": {
+            "mutation": 10,
+            "lineage_plus_mutation": 0.1,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 100
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.1869123937834976,
+              "1": 0.18680888410071828,
+              "10": 0.1862540761444696,
+              "100": 0.19006553502878376,
+              "1000": 0.19852574436083023,
+              "10000": 0.20042323827636682
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.18527618039994187,
+              "1": 0.18550738794477892,
+              "10": 0.18815700428534116,
+              "100": 0.200955644548393,
+              "1000": 0.2102304752204665,
+              "10000": 0.21189044950638217
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.17880514496814756,
+              "1": 0.178759050835201,
+              "10": 0.17832912416252472,
+              "100": 0.17588697338442538,
+              "1000": 0.1751049313785187,
+              "10000": 0.18820605214813776
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.1962561452955872,
+              "1": 0.19623138783537622,
+              "10": 0.195993832088246,
+              "100": 0.19436665453224358,
+              "1000": 0.194376837594486,
+              "10000": 0.2053963931852554
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 25,
+              "rmse": 0.18485372564803412,
+              "mae": 0.1565759695906973,
+              "r2": -0.16876140362242187,
+              "spearman": 0.03333051117714451
+            },
+            "lineage_plus_mutation": {
+              "n": 25,
+              "rmse": 0.1918597969598229,
+              "mae": 0.15346889591160656,
+              "r2": -0.25903384934423057,
+              "spearman": 0.18582268458015236
+            },
+            "expression_plus_mutation": {
+              "n": 25,
+              "rmse": 0.14338547334165613,
+              "mae": 0.11575924868519968,
+              "r2": 0.29679855582282344,
+              "spearman": 0.5003850597413223
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 25,
+              "rmse": 0.17627318671167178,
+              "mae": 0.13901355069851223,
+              "r2": -0.06277653487003887,
+              "spearman": 0.3949192856112282
+            }
+          },
+          "combined_selected_feature_count": 1008,
+          "mutation_feature_count": 8
+        },
+        {
+          "fold": 2,
+          "train_n": 117,
+          "validation_n": 29,
+          "alpha": {
+            "mutation": 100,
+            "lineage_plus_mutation": 10000,
+            "expression_plus_mutation": 100,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.18892795620107042,
+              "1": 0.18867322862930322,
+              "10": 0.18696562881670445,
+              "100": 0.18616192185152383,
+              "1000": 0.19092033982139786,
+              "10000": 0.192321372737987
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.2161539208226138,
+              "1": 0.21564482580888653,
+              "10": 0.21202861477489576,
+              "100": 0.204553898125017,
+              "1000": 0.20218872806067875,
+              "10000": 0.20196650743873185
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.16577487219283027,
+              "1": 0.16571374616948362,
+              "10": 0.16514482046791862,
+              "100": 0.16199001251642817,
+              "1000": 0.16256165785577714,
+              "10000": 0.17986564353972026
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.19866327815963125,
+              "1": 0.19863324304018978,
+              "10": 0.19834127781865982,
+              "100": 0.19607591479551972,
+              "1000": 0.1907540511003094,
+              "10000": 0.19341132427691723
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 29,
+              "rmse": 0.2001223925071931,
+              "mae": 0.17869894593784597,
+              "r2": 0.07687354299391569,
+              "spearman": 0.3563775014591225
+            },
+            "lineage_plus_mutation": {
+              "n": 29,
+              "rmse": 0.2148359226470215,
+              "mae": 0.17588101184570598,
+              "r2": -0.06385791282381814,
+              "spearman": 0.28726959791288903
+            },
+            "expression_plus_mutation": {
+              "n": 29,
+              "rmse": 0.18650006628404164,
+              "mae": 0.15910333892730844,
+              "r2": 0.19827060613887126,
+              "spearman": 0.4543223725745009
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 29,
+              "rmse": 0.19536402106276024,
+              "mae": 0.1673452285458681,
+              "r2": 0.12025056517453425,
+              "spearman": 0.3506183527477127
+            }
+          },
+          "combined_selected_feature_count": 1012,
+          "mutation_feature_count": 12
+        },
+        {
+          "fold": 3,
+          "train_n": 115,
+          "validation_n": 31,
+          "alpha": {
+            "mutation": 100,
+            "lineage_plus_mutation": 10000,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.19092572782856349,
+              "1": 0.19045925349968826,
+              "10": 0.18760216132840316,
+              "100": 0.184300233831891,
+              "1000": 0.18662615245231606,
+              "10000": 0.18740257652604175
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.22464075095170022,
+              "1": 0.22384582721054538,
+              "10": 0.21784566541012326,
+              "100": 0.2016594609557803,
+              "1000": 0.19396880275900277,
+              "10000": 0.19294153058453078
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.17351394303760295,
+              "1": 0.17345061465138317,
+              "10": 0.17285193363726675,
+              "100": 0.16900207255668934,
+              "1000": 0.163722403854027,
+              "10000": 0.17441572620534962
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.18156825641391963,
+              "1": 0.1815393876646878,
+              "10": 0.1812588253039042,
+              "100": 0.17909317907916686,
+              "1000": 0.174902137771667,
+              "10000": 0.18199289543467798
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 31,
+              "rmse": 0.2080440577616829,
+              "mae": 0.17697540520545685,
+              "r2": 0.1391382205225966,
+              "spearman": 0.47337098765855146
+            },
+            "lineage_plus_mutation": {
+              "n": 31,
+              "rmse": 0.22607852440052506,
+              "mae": 0.18194329318270377,
+              "r2": -0.016579656858114467,
+              "spearman": 0.28873198207508527
+            },
+            "expression_plus_mutation": {
+              "n": 31,
+              "rmse": 0.19060908877333116,
+              "mae": 0.16356471852128404,
+              "r2": 0.27737995379592817,
+              "spearman": 0.4857842868489957
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 31,
+              "rmse": 0.20801308721982956,
+              "mae": 0.1706641549232765,
+              "r2": 0.13939450634573103,
+              "spearman": 0.3658124453919394
+            }
+          },
+          "combined_selected_feature_count": 1010,
+          "mutation_feature_count": 10
+        },
+        {
+          "fold": 4,
+          "train_n": 115,
+          "validation_n": 31,
+          "alpha": {
+            "mutation": 100,
+            "lineage_plus_mutation": 10,
+            "expression_plus_mutation": 1000,
+            "lineage_plus_expression_plus_mutation": 1000
+          },
+          "inner_rmse": {
+            "mutation": {
+              "0.1": 0.2013404288667453,
+              "1": 0.20088870152382254,
+              "10": 0.19771948959835298,
+              "100": 0.19455251447680846,
+              "1000": 0.19988382499489943,
+              "10000": 0.20160871284074083
+            },
+            "lineage_plus_mutation": {
+              "0.1": 0.19562108404388212,
+              "1": 0.1951685120006645,
+              "10": 0.1925579453733527,
+              "100": 0.19337610680269257,
+              "1000": 0.2003877624402971,
+              "10000": 0.20219817359535044
+            },
+            "expression_plus_mutation": {
+              "0.1": 0.19038816034436154,
+              "1": 0.19028985754075445,
+              "10": 0.18935614400274706,
+              "100": 0.18323050269064897,
+              "1000": 0.1752919770229914,
+              "10000": 0.18807403733779418
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "0.1": 0.19782081894321088,
+              "1": 0.19776954346724387,
+              "10": 0.19727080787338924,
+              "100": 0.19338938618151327,
+              "1000": 0.18501844580776053,
+              "10000": 0.19245647425141715
+            }
+          },
+          "metrics": {
+            "mutation": {
+              "n": 31,
+              "rmse": 0.1669186401602527,
+              "mae": 0.13641153334705491,
+              "r2": 0.0593490401825999,
+              "spearman": 0.28717284613397853
+            },
+            "lineage_plus_mutation": {
+              "n": 31,
+              "rmse": 0.19705263131234624,
+              "mae": 0.15161438949334746,
+              "r2": -0.31094147611191336,
+              "spearman": 0.19886761747593948
+            },
+            "expression_plus_mutation": {
+              "n": 31,
+              "rmse": 0.1511447962725734,
+              "mae": 0.12892937846317712,
+              "r2": 0.22873215394212265,
+              "spearman": 0.5397721571941729
+            },
+            "lineage_plus_expression_plus_mutation": {
+              "n": 31,
+              "rmse": 0.19883890985961217,
+              "mae": 0.1586145622200827,
+              "r2": -0.3348165229360278,
+              "spearman": 0.23893537776432383
+            }
+          },
+          "combined_selected_feature_count": 1011,
+          "mutation_feature_count": 11
+        }
+      ],
+      "predictions_outside_0_1": {
+        "mutation": 0,
+        "lineage_plus_mutation": 0,
+        "expression_plus_mutation": 0,
+        "lineage_plus_expression_plus_mutation": 4
+      },
+      "increment_over_matched_expression": {
+        "expression_plus_mutation": {
+          "rmse_improvement": -0.00042542280588500625,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.004025546721972892,
+              0.0030416927133152744
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.0021666556875800332,
+              0.003980186238909557
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "rmse_improvement": -0.0014362816227497799,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.0038734965025713766,
+              0.0007233863916050749
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.004068242677630966,
+              0.00037173484719247847
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,12 +1,12 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Phase 3 — pathway-informed expression modeling
+**Status:** Phase 3 — pathway-informed multi-omics development modeling
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
 
-The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; core expression modules are also evaluated; mutation models and holdout evaluation remain planned.
+The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; core expression modules and targeted mutation models are also evaluated; holdout evaluation remains planned.
 
 ## Workflow
 
@@ -188,4 +188,30 @@ python3 src/run_pathway_modules.py
 python3 -m unittest discover -s tests
 ```
 
-Step 13B (mutation integration) awaits the matching DepMap 26Q3 genotyped hotspot and damaging mutation matrices and profile metadata. See [download instructions](data/README.md#step-13b-mutation-inputs). Do not treat absent variant records as wild type.
+Step 13B uses the matched DepMap 26Q3 genotyped hotspot and damaging mutation matrices and profile metadata. See [download instructions](data/README.md#step-13b-mutation-inputs). Absent columns or records are not treated as wild type.
+
+
+## E03b: targeted somatic mutations and expression (step 13B)
+
+[Mutation comparison](results/mutations/e03b_mutations.md) | [Aggregate QC and metrics](results/mutations/e03b_mutations.json) | [Protocol](config/e03b_mutations.json)
+
+All 354 development models had one matching default DNA sequencing profile in the hotspot and damaging matrices (321 WGS and 33 WES). The E03a 28-gene panel mapped to 14 hotspot and 26 damaging gene-category features, with no missing mapped calls. Absent gene columns are omitted, not coded zero. The 75 damaging-matrix columns with unknown Entrez IDs were outside the panel. Collapse documented 1/2 calls to binary presence, keeping mutation categories separate.
+
+| Predictor | Primary pooled OOF RMSE ↓ | Predictive R² ↑ |
+|---|---:|---:|
+| Lineage-only | 0.1823 | 0.1888 |
+| Targeted mutation-only | 0.1851 | 0.1630 |
+| Lineage + mutation | 0.1852 | 0.1625 |
+| Expression-only (E02a) | 0.1558 | 0.4073 |
+| Expression + mutation | 0.1555 | 0.4096 |
+| Lineage + expression (E02a) | 0.1606 | 0.3703 |
+| Lineage + expression + mutation | 0.1605 | 0.3707 |
+
+Targeted mutation features alone are weaker than lineage. Adding mutations to expression reduces primary RMSE by only 0.00031 (~0.2%); the conditional paired group-bootstrap 95% interval includes zero (−0.00031 to 0.00088). The stricter curve-quality subset slightly favors expression alone. This experiment does **not** establish a meaningful incremental predictive benefit of the targeted mutation panel. The sparse binary panel and unequal feature-block sizes limit interpretation; mutation calls do not prove functional pathway status.
+
+```bash
+python3 src/run_mutations.py
+python3 -m unittest discover -s tests
+```
+
+Reproduce E02a and E03a first to generate the local matched OOF records and panel mapping. E03b verifies raw mutation hashes on repeat runs and keeps all row-level matrices and predictions Git-ignored. No holdout profiles or labels were read.

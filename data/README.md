@@ -42,3 +42,6 @@ Save the original filenames in `data/raw/depmap_26q3/`:
 - `OmicsProfiles.csv` — metadata linking sequencing profiles to model IDs and default profile flags.
 
 These filenames and coding rules are documented in the downloaded 26Q3 README under the Mutations pipeline. Prefer these matrices over the large variant-level MAF-like table for the initial comparison. Once the files are available, audit exact row identifiers, metadata linkage, missing calls and gene coverage; do not interpret missing rows, missing calls or absent gene columns as mutation-negative. Restrict initial modeling to appropriately covered development models and compare E01/E02a on the same rows and folds. Future holdout evaluation must use the same documented coverage policy. Raw data should remain outside Git.
+
+
+The three files have been acquired in 26Q3. The E03b script verifies exact matrix identifiers, call coding, profile metadata and panel completeness, and records their file hashes in [the aggregate mutation report](../results/mutations/e03b_mutations.json). All 354 development models matched unique default profiles in both matrices; no holdout data used.
