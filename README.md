@@ -1,12 +1,12 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Phase 1 — development-cohort exploratory analysis
+**Status:** Phase 2 — development cross-validation benchmarks
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
 
-The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility and cohort QC are complete; predictive results are not yet available.
+The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC and initial development-only prediction benchmarks are complete; molecular prediction and holdout evaluation remain planned.
 
 ## Workflow
 
@@ -29,7 +29,7 @@ flowchart TD
 |---|---|---|
 | 0 | Do the inputs provide sufficient overlapping models? | Complete |
 | 1 | How does response vary by lineage? | Complete |
-| 2 | Do mutation and expression features improve a baseline? | Planned |
+| 2 | Do mutation and expression features improve a baseline? | In progress |
 | 3 | Do pathway features explain additional variability? | Planned |
 | 4 | Are nonlinear/interacting features useful? | Planned |
 | 5 | Do predictions generalize to new lineages and a separate screen? | Planned |
@@ -105,7 +105,7 @@ Among lineages with at least five development models, skin had the lowest median
 
 ![Development-only trametinib response by lineage](results/figures/eda_lineage_response.png)
 
-Curve-fit R² and AUC were negatively associated (Spearman ρ = −0.637), further motivating the already specified curve-quality sensitivity analyses. No holdout outcomes were accessed and no prediction model has been fit.
+Curve-fit R² and AUC were negatively associated (Spearman ρ = −0.637), further motivating the already specified curve-quality sensitivity analyses. No holdout outcomes were accessed or prediction models fit during this EDA step.
 
 Reproduce the three figures and tables after step 9:
 
@@ -116,3 +116,26 @@ python3 -m unittest discover -s tests
 ```
 
 The plotting script was tested using Python 3.14.6, Matplotlib 3.11.0 and NumPy 2.4.6. Figures and aggregate outputs do not contain cell-line identifiers or per-model response records. Review applicable data terms before sharing.
+
+
+## E01: mean versus lineage prediction (step 11)
+
+[Baseline results](results/baselines/e01_baselines.md) | [Aggregate metrics](results/baselines/e01_baselines.json)
+
+Both predictors were evaluated using the same five frozen development folds, with every prediction made from training-fold outcome means. No holdout labels were read; neither model used gene expression, mutations or curve-fit quality.
+
+| Predictor | Pooled OOF RMSE ↓ | MAE ↓ | Predictive R² ↑ | Spearman ↑ |
+|---|---:|---:|---:|---:|
+| Global training-fold mean | 0.2033 | 0.1766 | −0.0088 | −0.1151 |
+| Training-fold lineage mean | 0.1823 | 0.1459 | 0.1888 | 0.4091 |
+
+Lineage reduced primary RMSE by 10.3% (absolute improvement 0.0210; 95% paired group-bootstrap percentile interval 0.0088–0.0335, conditional on fixed OOF predictions). This is a useful internal benchmark, not final holdout performance. In the prespecified curve R² ≥0.5 subset (n=146), lineage RMSE was 0.2047 versus 0.1959 for the global mean; the apparent advantage is therefore sensitive to the subset and sample size. These subsets have different response distributions and should not be compared directly as interchangeable cohorts.
+
+Reproduce:
+
+```bash
+python3 src/run_baselines.py
+python3 -m unittest discover -s tests
+```
+
+The baseline uses only the Python standard library. Per-model OOF predictions are saved locally under Git-ignored `data/processed/cohort_v1/e01/` to enable matched comparisons against later molecular models.

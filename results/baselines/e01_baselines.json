@@ -1,0 +1,461 @@
+{
+  "experiment": "E01",
+  "partition": "development_only",
+  "assignment_sha256": "0c3fa456b997e1ddb35e16ab55675a69016c9f29d1cd82d33780294b0987c640",
+  "development_sha256": "47c3c985b188473cb7737489ce2500278ceb04b14f1da4b5879aa538f0997ece",
+  "experiments": {
+    "primary": {
+      "minimum_curve_r2": null,
+      "models": 354,
+      "groups": 349,
+      "folds": [
+        {
+          "fold": 0,
+          "train_models": 283,
+          "validation_models": 71,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 71,
+              "rmse": 0.19411437136028167,
+              "mae": 0.16635018541708138,
+              "r2": -1.0889408165626335e-05,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 71,
+              "rmse": 0.17095031910436467,
+              "mae": 0.1337792751962454,
+              "r2": 0.22441539275740563,
+              "spearman": 0.5339401811700962
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "train_models": 283,
+          "validation_models": 71,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 71,
+              "rmse": 0.1864457907731649,
+              "mae": 0.1690263005222841,
+              "r2": -0.06961510883763178,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 71,
+              "rmse": 0.1883325733171668,
+              "mae": 0.1542501043688305,
+              "r2": -0.09137309636594937,
+              "spearman": 0.3061944030227739
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_models": 283,
+          "validation_models": 71,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 71,
+              "rmse": 0.2075185319566493,
+              "mae": 0.18659481290295601,
+              "r2": -0.00924816617763824,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 71,
+              "rmse": 0.1721230530880652,
+              "mae": 0.14210842029066703,
+              "r2": 0.305675839174102,
+              "spearman": 0.44613592592859186
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_models": 283,
+          "validation_models": 71,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 71,
+              "rmse": 0.22254392848261587,
+              "mae": 0.19511111489782884,
+              "r2": -0.021513793461167996,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 71,
+              "rmse": 0.20294239721048166,
+              "mae": 0.16597929378856768,
+              "r2": 0.15050992925751872,
+              "spearman": 0.36327508911858236
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_models": 284,
+          "validation_models": 70,
+          "fallback_predictions": 1,
+          "metrics": {
+            "mean": {
+              "n": 70,
+              "rmse": 0.2037817276295523,
+              "mae": 0.16579314131455206,
+              "r2": -0.032506213856172916,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 70,
+              "rmse": 0.1747889521872692,
+              "mae": 0.13316101584755227,
+              "r2": 0.24039091166661564,
+              "spearman": 0.5458236330632417
+            }
+          }
+        }
+      ],
+      "lineage_fallback_predictions": 1,
+      "pooled_metrics": {
+        "mean": {
+          "n": 354,
+          "rmse": 0.20325162571994743,
+          "mae": 0.17660556855245568,
+          "r2": -0.008790793610710335,
+          "spearman": -0.11506204272170167
+        },
+        "lineage": {
+          "n": 354,
+          "rmse": 0.1822601884011944,
+          "mae": 0.1458914823674427,
+          "r2": 0.1888210283186056,
+          "spearman": 0.40913214081506766
+        }
+      },
+      "improvement_mean_minus_lineage": {
+        "rmse": 0.020991437318753026,
+        "mae": 0.03071408618501298
+      },
+      "conditional_paired_bootstrap": {
+        "replicates": 2000,
+        "seed": 42,
+        "rmse_improvement_95pct_percentile_interval": [
+          0.008797968690393957,
+          0.03350299250986638
+        ],
+        "mae_improvement_95pct_percentile_interval": [
+          0.020859968891549372,
+          0.040734666230014725
+        ],
+        "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+      }
+    },
+    "curve_r2_ge_0": {
+      "minimum_curve_r2": 0.0,
+      "models": 313,
+      "groups": 310,
+      "folds": [
+        {
+          "fold": 0,
+          "train_models": 248,
+          "validation_models": 65,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 65,
+              "rmse": 0.19762199399725205,
+              "mae": 0.171006211196685,
+              "r2": -0.0035528690877812963,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 65,
+              "rmse": 0.17971539127068015,
+              "mae": 0.1441253467658958,
+              "r2": 0.17007232216647306,
+              "spearman": 0.5377458938851744
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "train_models": 253,
+          "validation_models": 60,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 60,
+              "rmse": 0.19371292486458078,
+              "mae": 0.17684816506863782,
+              "r2": -0.06518690885160838,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 60,
+              "rmse": 0.19503397010966364,
+              "mae": 0.16316681639865002,
+              "r2": -0.07976475117863857,
+              "spearman": 0.3391112674725437
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_models": 252,
+          "validation_models": 61,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 61,
+              "rmse": 0.21278561411432298,
+              "mae": 0.19135724730312276,
+              "r2": -0.004314158779894273,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 61,
+              "rmse": 0.17935749527599865,
+              "mae": 0.14970619207025862,
+              "r2": 0.2864504772791554,
+              "spearman": 0.494258804928039
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_models": 250,
+          "validation_models": 63,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 63,
+              "rmse": 0.22275229578914216,
+              "mae": 0.19480784695159495,
+              "r2": -0.03623805321650142,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 63,
+              "rmse": 0.20167056258777782,
+              "mae": 0.16474358379388035,
+              "r2": 0.15062362192179546,
+              "spearman": 0.3995168801520727
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_models": 249,
+          "validation_models": 64,
+          "fallback_predictions": 1,
+          "metrics": {
+            "mean": {
+              "n": 64,
+              "rmse": 0.20095013413823154,
+              "mae": 0.1614531837314792,
+              "r2": -0.022524725986202032,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 64,
+              "rmse": 0.17896240145748665,
+              "mae": 0.13669520924194928,
+              "r2": 0.18900007243841532,
+              "spearman": 0.5236612197161686
+            }
+          }
+        }
+      ],
+      "lineage_fallback_predictions": 1,
+      "pooled_metrics": {
+        "mean": {
+          "n": 313,
+          "rmse": 0.20584365561002588,
+          "mae": 0.17892966081200778,
+          "r2": -0.008805324572063178,
+          "spearman": -0.11674200623720242
+        },
+        "lineage": {
+          "n": 313,
+          "rmse": 0.1870913463442263,
+          "mae": 0.15149384476194,
+          "r2": 0.16662629284360841,
+          "spearman": 0.42399763979732064
+        }
+      },
+      "improvement_mean_minus_lineage": {
+        "rmse": 0.01875230926579957,
+        "mae": 0.027435816050067785
+      },
+      "conditional_paired_bootstrap": {
+        "replicates": 2000,
+        "seed": 42,
+        "rmse_improvement_95pct_percentile_interval": [
+          0.004800802891673143,
+          0.032052977251396615
+        ],
+        "mae_improvement_95pct_percentile_interval": [
+          0.016094834363175783,
+          0.03864445179527138
+        ],
+        "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+      }
+    },
+    "curve_r2_ge_0.5": {
+      "minimum_curve_r2": 0.5,
+      "models": 146,
+      "groups": 145,
+      "folds": [
+        {
+          "fold": 0,
+          "train_models": 116,
+          "validation_models": 30,
+          "fallback_predictions": 1,
+          "metrics": {
+            "mean": {
+              "n": 30,
+              "rmse": 0.19388916365048256,
+              "mae": 0.15724792582531244,
+              "r2": -0.00010530943190367736,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 30,
+              "rmse": 0.18265519928953167,
+              "mae": 0.14643651001625585,
+              "r2": 0.11242975150734136,
+              "spearman": 0.43327754402876456
+            }
+          }
+        },
+        {
+          "fold": 1,
+          "train_models": 121,
+          "validation_models": 25,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 25,
+              "rmse": 0.17102468652039202,
+              "mae": 0.13551703154193975,
+              "r2": -0.00043079452826466635,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 25,
+              "rmse": 0.18170109632411416,
+              "mae": 0.1366716432408206,
+              "r2": -0.12923554680902138,
+              "spearman": 0.267402832919973
+            }
+          }
+        },
+        {
+          "fold": 2,
+          "train_models": 117,
+          "validation_models": 29,
+          "fallback_predictions": 2,
+          "metrics": {
+            "mean": {
+              "n": 29,
+              "rmse": 0.20884383843767895,
+              "mae": 0.1828908575043635,
+              "r2": -0.005340454830644159,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 29,
+              "rmse": 0.21485399540767336,
+              "mae": 0.17543099283629207,
+              "r2": -0.06403691136283851,
+              "spearman": 0.28185455073279697
+            }
+          }
+        },
+        {
+          "fold": 3,
+          "train_models": 115,
+          "validation_models": 31,
+          "fallback_predictions": 0,
+          "metrics": {
+            "mean": {
+              "n": 31,
+              "rmse": 0.22431778472595315,
+              "mae": 0.19192544675889234,
+              "r2": -0.0008067126181163786,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 31,
+              "rmse": 0.2263644831837968,
+              "mae": 0.1822381553973429,
+              "r2": -0.01915295505686454,
+              "spearman": 0.25007731937903094
+            }
+          }
+        },
+        {
+          "fold": 4,
+          "train_models": 115,
+          "validation_models": 31,
+          "fallback_predictions": 1,
+          "metrics": {
+            "mean": {
+              "n": 31,
+              "rmse": 0.17213294650055894,
+              "mae": 0.13998402371622778,
+              "r2": -0.0003381521749559191,
+              "spearman": null
+            },
+            "lineage": {
+              "n": 31,
+              "rmse": 0.20984785559576535,
+              "mae": 0.15536163449730614,
+              "r2": -0.4867155989901415,
+              "spearman": 0.18057746466109623
+            }
+          }
+        }
+      ],
+      "lineage_fallback_predictions": 4,
+      "pooled_metrics": {
+        "mean": {
+          "n": 146,
+          "rmse": 0.19588712589667284,
+          "mae": 0.16231775353193925,
+          "r2": -0.0005610895869718746,
+          "spearman": -0.0297170368245816
+        },
+        "lineage": {
+          "n": 146,
+          "rmse": 0.20471433253485016,
+          "mae": 0.16002040178421081,
+          "r2": -0.09276888541966843,
+          "spearman": 0.21939810070828286
+        }
+      },
+      "improvement_mean_minus_lineage": {
+        "rmse": -0.00882720663817732,
+        "mae": 0.0022973517477284378
+      },
+      "conditional_paired_bootstrap": {
+        "replicates": 2000,
+        "seed": 42,
+        "rmse_improvement_95pct_percentile_interval": [
+          -0.028666733570373117,
+          0.012382856916967324
+        ],
+        "mae_improvement_95pct_percentile_interval": [
+          -0.01571686744222544,
+          0.019976480672590023
+        ],
+        "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+      }
+    }
+  }
+}

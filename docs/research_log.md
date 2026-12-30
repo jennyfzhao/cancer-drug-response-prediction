@@ -59,3 +59,13 @@
 - Limitations: results describe development cell lines, not clinical outcomes. Lineages have unequal sample sizes; groups with fewer than five models retain their counts but not AUC summaries (all still included in cohort). IQRs represent observed dispersion, not confidence intervals. Holdout labels were not read.
 - Outputs: [EDA report](../results/eda/development_response.md), aggregate JSON and three figures in results/figures/.
 - Next: fixed-fold mean and lineage-only prediction baselines with out-of-fold metrics, followed by molecular feature models.
+
+## 2026-12-30 — Step 11 / E01: development prediction baselines
+
+- Question: does lineage alone improve fitted trametinib AUC prediction beyond a global training-fold mean?
+- Command: `python3 src/run_baselines.py`; `python3 -m unittest discover -s tests` (19 passed). Both predictors use the same five frozen group-disjoint development folds. Predict unseen lineages with the corresponding training-fold global mean; one fallback in the primary analysis.
+- Primary pooled OOF results (n=354): mean RMSE 0.2033, MAE 0.1766, predictive R² −0.0088, Spearman −0.1151; lineage RMSE 0.1823, MAE 0.1459, predictive R² 0.1888, Spearman 0.4091. RMSE improved by 0.0210 (10.3%); conditional paired patient/sample-group bootstrap percentile interval 0.0088–0.0335 (2,000 replicates, seed 42). MAE improved by 0.0307 (interval 0.0209–0.0407). Lineage RMSE was lower in four of five folds.
+- Sensitivity: curve-fit R² ≥0 (n=313), mean RMSE 0.2058 vs lineage 0.1871; curve-fit R² ≥0.5 (n=146), mean RMSE 0.1959 vs lineage 0.2047. The primary advantage is not uniform across QC subsets; differing outcome distributions and sample sizes prevent direct cross-cohort performance comparisons. No curve quality predictor or new cutoff introduced.
+- Uncertainty: group bootstrap resamples fixed paired OOF errors; does not refit models or capture all training uncertainty. Pooled mean prediction varies slightly by fold even though the within-fold predictor is constant; predictive R² is not the dose-response curve-fit R².
+- Outputs: [E01 results](../results/baselines/e01_baselines.md), aggregate JSON and local Git-ignored OOF prediction tables. Holdout labels were not read.
+- Next: integrate default-profile expression and compare expression-only and lineage-plus-expression models using the same development folds, with feature selection and scaling fitted inside training folds.
