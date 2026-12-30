@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "drug": "trametinib",
+  "screen": "MTS010",
+  "endpoint": "auc",
+  "minimum_curve_r2": null,
+  "sensitivity_minimum_curve_r2": [0.0, 0.5],
+  "expected_models": 442,
+  "holdout_group_fraction": 0.2,
+  "development_cv_folds": 5,
+  "split_seed": "42",
+  "group_column": "PatientID",
+  "split_algorithm": "sha256_group_order_v1"
+}

@@ -1,0 +1,165 @@
+{
+  "config": {
+    "version": "v1",
+    "drug": "trametinib",
+    "screen": "MTS010",
+    "endpoint": "auc",
+    "minimum_curve_r2": null,
+    "sensitivity_minimum_curve_r2": [
+      0.0,
+      0.5
+    ],
+    "expected_models": 442,
+    "holdout_group_fraction": 0.2,
+    "development_cv_folds": 5,
+    "split_seed": "42",
+    "group_column": "PatientID",
+    "split_algorithm": "sha256_group_order_v1"
+  },
+  "input_manifest": {
+    "metadata": {
+      "path": "data/raw/depmap_26q3/Model.csv",
+      "bytes": 789805,
+      "sha256": "65eb1895800e71a963a3ab56e5d08c8d006cb0d9e7aa68f7e34a3810a2a3cbc7"
+    },
+    "expression": {
+      "path": "data/raw/depmap_26q3/OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv",
+      "bytes": 394997160,
+      "sha256": "252d1fedc7014953b19ffe5d68151b4df973c8078b12c9e5ccd97e292548d177"
+    },
+    "response": {
+      "path": "data/raw/prism_19q4/secondary-screen-dose-response-curve-parameters.csv",
+      "bytes": 264340589,
+      "sha256": "88d1013506e0cd6f191a51c5f3fdd3fb2be54f8afb4e19a5d1f8538e81fbfec8"
+    }
+  },
+  "assignment_sha256": "0c3fa456b997e1ddb35e16ab55675a69016c9f29d1cd82d33780294b0987c640",
+  "cohort": {
+    "models": 442,
+    "groups": 436
+  },
+  "development": {
+    "models": 354,
+    "groups": 349
+  },
+  "holdout": {
+    "models": 88,
+    "groups": 87
+  },
+  "group_overlap": 0,
+  "development_cv_folds": {
+    "0": {
+      "models": 71,
+      "groups": 70
+    },
+    "1": {
+      "models": 71,
+      "groups": 70
+    },
+    "2": {
+      "models": 71,
+      "groups": 70
+    },
+    "3": {
+      "models": 71,
+      "groups": 70
+    },
+    "4": {
+      "models": 70,
+      "groups": 69
+    }
+  },
+  "lineage_counts": {
+    "Ampulla of Vater": {
+      "development": 1,
+      "holdout": 0
+    },
+    "Biliary Tract": {
+      "development": 2,
+      "holdout": 4
+    },
+    "Bladder/Urinary Tract": {
+      "development": 17,
+      "holdout": 6
+    },
+    "Bone": {
+      "development": 7,
+      "holdout": 2
+    },
+    "Bowel": {
+      "development": 25,
+      "holdout": 0
+    },
+    "Breast": {
+      "development": 19,
+      "holdout": 2
+    },
+    "CNS/Brain": {
+      "development": 26,
+      "holdout": 6
+    },
+    "Esophagus/Stomach": {
+      "development": 30,
+      "holdout": 6
+    },
+    "Head and Neck": {
+      "development": 18,
+      "holdout": 4
+    },
+    "Kidney": {
+      "development": 15,
+      "holdout": 2
+    },
+    "Liver": {
+      "development": 12,
+      "holdout": 4
+    },
+    "Lung": {
+      "development": 67,
+      "holdout": 22
+    },
+    "Ovary/Fallopian Tube": {
+      "development": 19,
+      "holdout": 5
+    },
+    "Pancreas": {
+      "development": 23,
+      "holdout": 7
+    },
+    "Peripheral Nervous System": {
+      "development": 5,
+      "holdout": 0
+    },
+    "Pleura": {
+      "development": 8,
+      "holdout": 1
+    },
+    "Prostate": {
+      "development": 3,
+      "holdout": 1
+    },
+    "Skin": {
+      "development": 27,
+      "holdout": 9
+    },
+    "Soft Tissue": {
+      "development": 4,
+      "holdout": 3
+    },
+    "Thyroid": {
+      "development": 9,
+      "holdout": 0
+    },
+    "Uterus": {
+      "development": 17,
+      "holdout": 4
+    }
+  },
+  "lineages_absent_from_development": [],
+  "lineages_absent_from_holdout": [
+    "Ampulla of Vater",
+    "Bowel",
+    "Peripheral Nervous System",
+    "Thyroid"
+  ]
+}

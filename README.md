@@ -1,12 +1,12 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Phase 0 — data acquisition and feasibility audit
+**Status:** Phase 1 — frozen cohort and grouped evaluation design
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
 
-The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Results are not yet available; this is a hypothesis-driven research project.
+The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility and cohort QC are complete; predictive results are not yet available.
 
 ## Workflow
 
@@ -27,8 +27,8 @@ flowchart TD
 
 | Phase | Question | Status |
 |---|---|---|
-| 0 | Do the inputs provide sufficient overlapping models? | In progress |
-| 1 | How does response vary by lineage? | Planned |
+| 0 | Do the inputs provide sufficient overlapping models? | Complete |
+| 1 | How does response vary by lineage? | In progress |
 | 2 | Do mutation and expression features improve a baseline? | Planned |
 | 3 | Do pathway features explain additional variability? | Planned |
 | 4 | Are nonlinear/interacting features useful? | Planned |
@@ -58,10 +58,11 @@ flowchart TD
  B --> D["433 models measured in both screens"]
  D --> E["MTS010: provider-recommended technical redo"]
  E --> F["443 STR-passing models with metadata and default expression"]
- F --> G["Next: curve fit QC and cancer-model eligibility"]
+ F --> G["Cancer-model QC: 442 models"]
+ G --> H["Frozen patient-grouped splits: 354 development + 88 holdout"]
 ```
 
-The recommended redo has sufficient preliminary coverage, but the cohort is not yet finalized. See [feasibility](results/audit/feasibility.md), [screen comparison](results/audit/screen_comparison.md), and the [research log](docs/research_log.md). Reproduce both audits with:
+The recommended redo had sufficient preliminary coverage; the primary cohort is now frozen in step 9. See [feasibility](results/audit/feasibility.md), [screen comparison](results/audit/screen_comparison.md), and the [research log](docs/research_log.md). Reproduce both audits with:
 
 ```bash
 python3 src/audit_inputs.py
@@ -77,4 +78,18 @@ python3 src/audit_cohort.py
 
 [QC report](results/audit/cohort_qc.md) | [Aggregate JSON](results/audit/cohort_qc.json)
 
-Of 445 MTS010 screen-eligible models, 442 remain after requiring a unique default expression profile, excluding explicitly non-cancerous or non-cell-line models, and checking disease, lineage, model-type and engineering annotations. Four cancer-annotated models use custom DepMap model types without OncoTree codes and remain provisional candidates. No curve-fit cutoff is imposed: requiring curve R² ≥ 0.5 would retain only 179/442 models and materially shift the fitted AUC distribution (median 0.864 to 0.635). The next step is to freeze the eligibility and grouped evaluation protocol and profile the response distribution. This is exploratory QC, not predictive performance.
+Of 445 MTS010 screen-eligible models, 442 remain after requiring a unique default expression profile, excluding explicitly non-cancerous or non-cell-line models, and checking disease, lineage, model-type and engineering annotations. Four cancer-annotated models use custom DepMap model types without OncoTree codes and remain provisional candidates. No curve-fit cutoff is imposed: requiring curve R² ≥ 0.5 would retain only 179/442 models and materially shift the fitted AUC distribution (median 0.864 to 0.635). Step 9 freezes eligibility and the grouped evaluation protocol; response profiling will use development data only. This is exploratory QC, not predictive performance.
+
+
+## Frozen cohort and evaluation (step 9)
+
+```bash
+python3 -m unittest discover -s tests
+python3 src/freeze_cohort.py
+```
+
+[Protocol](config/cohort_v1.json) | [Split report](results/audit/split_v1.md) | [Design](docs/experimental_design.md)
+
+The primary cohort includes 442 cancer cell lines (436 DepMap patient/sample groups), with no minimum curve-fit R². The fixed, outcome-blind, approximately 80/20 group split contains **354 development models (349 groups)** and **88 holdout models (87 groups)** with zero shared group identifiers. Development uses five fixed group-disjoint CV folds for model selection. The holdout is reserved for evaluation after training choices are finalized. All 21 lineages appear in development; four are absent from the holdout. The fixed split is not lineage-stratified, so performance is not representative of every lineage.
+
+The script verifies raw-file hashes against the feasibility manifest and verifies the frozen assignment checksum on repeat runs. Row-level assignments and labels are generated locally under the Git-ignored `data/processed/cohort_v1/`. Reproduce the assignment from the versioned inputs and protocol, not from an uploaded row-level dataset.

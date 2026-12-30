@@ -39,3 +39,12 @@
 - Sensitivity: minimum curve R² of 0, 0.25, 0.50 and 0.75 retains 388, 272, 179 and 68 models respectively. Median AUC shifts toward lower values as filtering becomes stricter. Thus thresholding is potentially selection-biased rather than a neutral QC operation. These cutoffs were explored descriptively, not chosen using predictive performance.
 - Decision pending: recommend retaining all 442 candidates for the main endpoint analysis and prespecifying fit-threshold sensitivity analyses, subject to confirming source endpoint interpretation and eligibility before freezing grouped splits. Shared patient/sample identifiers must stay within a single split.
 - Outputs: [QC audit](../results/audit/cohort_qc.md) and [aggregate JSON](../results/audit/cohort_qc.json). No model-level data are exported. No predictive model has been fitted.
+
+## 2026-12-30 — Step 9: freeze cohort and evaluation protocol (v1)
+
+- Decision: retain all 442 QC-eligible MTS010 cancer cell lines with no curve-fit R² cutoff; use continuous fitted viability AUC. Use R² ≥ 0 and ≥ 0.5 as prespecified predictive sensitivity subsets, without changing the group assignments.
+- Commands: `python3 src/freeze_cohort.py`; `python3 -m unittest discover -s tests` (12 tests passed). The script checks the raw CSV hashes, regenerates eligibility, and locks the outcome-blind split using the versioned protocol and assignment checksum.
+- Observed: 436 unique DepMap PatientID groups; 354 development models (349 groups) and 88 holdout models (87 groups). No shared group IDs. Five development folds have 71, 71, 71, 71 and 70 models. All 21 lineages in development, 17 in holdout: Ampulla of Vater, Bowel, Peripheral Nervous System and Thyroid absent from holdout.
+- Limitation: the split is not lineage-stratified. PatientID describes a shared tissue sample, not necessarily a unique donor. Full-cohort aggregate AUC summaries were observed before splitting; the holdout is internal and partially characterized, though individual outcome values were not used to assign models. Reserve holdout labels for final evaluation and do not reroll the split.
+- Outputs: [protocol](../config/cohort_v1.json), [split audit](../results/audit/split_v1.md), [aggregate JSON](../results/audit/split_v1.json); row-level local files under Git-ignored data/processed/cohort_v1/. No prediction model has been fitted.
+- Next: development-only exploratory response analysis, then group-aware mean and lineage baselines with fixed CV folds.
