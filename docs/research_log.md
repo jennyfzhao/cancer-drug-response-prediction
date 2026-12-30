@@ -124,3 +124,11 @@
 - Outputs: [holdout report](../results/final/holdout_v1.md) and [aggregate metrics](../results/final/holdout_v1.json). Predictions and access marker are under Git-ignored data/processed/cohort_v1/final_v1/. The evaluator guards against accidental repeat evaluation.
 - Interpretation: expression contributes useful incremental predictive information beyond lineage in this fixed internal holdout. Targeted mutation addition is small and uncertain. Results are not external validation or causal/clinical biomarkers; aggregate cohort response summaries were inspected before split creation. Further modeling choices would need separate independent validation.
 - Next: biological interpretation and final aggregate figures without model retuning.
+
+## 2026-12-30 — Step 14C: final interpretation and aggregate figures
+
+- Generated comparative development/holdout RMSE, paired conditional bootstrap intervals across curve-quality cohorts, and development mutation-panel prevalence/coverage from the six versioned aggregate source reports. Assignment hashes and matched cohort sizes are checked; absent mutation-category columns are distinguished from observed zero counts.
+- Commands: `python3 src/summarize_final_results.py`; `python3 -m unittest discover -s tests`. No row-level inputs, labels, predictions, training or hyperparameter changes. The primary model and protocol remain locked.
+- Findings: broad expression reduces RMSE relative to lineage by 18.1% in the fixed internal holdout, with the same direction in both prespecified sensitivity cohorts. Compact pathway-component expression modules capture less predictive information; targeted mutations add little to broad expression under this design. These are predictive associations, not pathway-activity measurements, causal biomarkers or clinically validated outcomes.
+- Outputs: [final interpretation](../results/final/interpretation_v1.md), [source checksums and summary](../results/final/interpretation_v1.json), and three final figures in `results/figures/`.
+- Next: portfolio presentation and reproducibility review; no further holdout-based model selection.

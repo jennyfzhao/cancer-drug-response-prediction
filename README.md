@@ -1,7 +1,7 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Locked internal holdout evaluation complete
+**Status:** Locked internal holdout evaluation and scientific interpretation complete
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
@@ -263,3 +263,22 @@ python3 src/evaluate_holdout.py --evaluate-frozen-holdout
 ```
 
 **Do not rerun on this workspace.** The evaluator refuses an existing holdout evaluation/access marker. The versioned reports are the preserved results; individual predictions remain local and Git-ignored. A fresh reproduction requires the same source files, locked code and dependencies. Further model selection on these holdout outcomes would require a new independent validation set.
+
+
+## Final scientific interpretation (step 14C)
+
+[Final interpretation and figures](results/final/interpretation_v1.md) | [Aggregate summary and source checksums](results/final/interpretation_v1.json)
+
+![Development and locked internal holdout RMSE across feature sets](results/figures/final_model_rmse.png)
+
+The primary expression model improves on the lineage benchmark in the full holdout and both prespecified curve-quality subsets. Compact pathway-component modules capture less predictive information than broad expression, and targeted binary mutation features add little incremental information to expression. These results motivate further study rather than establishing causal biomarkers or clinical utility.
+
+- [Paired RMSE improvement intervals](results/figures/final_paired_improvements.png)
+- [Mutation category coverage and prevalence](results/figures/final_mutation_panel.png)
+
+Recreate these figures using only the committed aggregate reports (no model fitting or holdout access):
+
+```bash
+python3 -m pip install -r requirements-eda.txt
+python3 src/summarize_final_results.py
+```

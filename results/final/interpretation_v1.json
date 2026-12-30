@@ -1,0 +1,442 @@
+{
+  "assignment_sha256": "0c3fa456b997e1ddb35e16ab55675a69016c9f29d1cd82d33780294b0987c640",
+  "models": [
+    {
+      "key": "mean",
+      "label": "Global mean",
+      "development": {
+        "n": 354,
+        "rmse": 0.20325162571994743,
+        "mae": 0.17660556855245568,
+        "r2": -0.008790793610710335,
+        "spearman": -0.11506204272170167
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.1983578727496448,
+        "mae": 0.1740943481474307,
+        "r2": -0.0032987526062993044,
+        "spearman": null
+      }
+    },
+    {
+      "key": "lineage",
+      "label": "Lineage mean",
+      "development": {
+        "n": 354,
+        "rmse": 0.1822601884011944,
+        "mae": 0.1458914823674427,
+        "r2": 0.1888210283186056,
+        "spearman": 0.40913214081506766
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.183967430894805,
+        "mae": 0.15281510561112685,
+        "r2": 0.1369950733950147,
+        "spearman": 0.3653342923475562
+      }
+    },
+    {
+      "key": "modules",
+      "label": "Core modules",
+      "development": {
+        "n": 354,
+        "rmse": 0.19757450604467655,
+        "mae": 0.1665631763830397,
+        "r2": 0.04677622950358962,
+        "spearman": 0.24812956825555546
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.19024376579304145,
+        "mae": 0.16469492854030893,
+        "r2": 0.07710507867392224,
+        "spearman": 0.29254584133378725
+      }
+    },
+    {
+      "key": "lineage_plus_modules",
+      "label": "Lineage + modules",
+      "development": {
+        "n": 354,
+        "rmse": 0.17786541618999044,
+        "mae": 0.1397607696931677,
+        "r2": 0.22746870793565588,
+        "spearman": 0.4743375357585674
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.17562118624003548,
+        "mae": 0.14374790752337513,
+        "r2": 0.21352449564784937,
+        "spearman": 0.4790978703861568
+      }
+    },
+    {
+      "key": "mutation",
+      "label": "Targeted mutations",
+      "development": {
+        "n": 354,
+        "rmse": 0.18514338872313924,
+        "mae": 0.1561800302389615,
+        "r2": 0.16295371924216695,
+        "spearman": 0.37345816104085017
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.1862690581280578,
+        "mae": 0.15348246481864317,
+        "r2": 0.11526578047536762,
+        "spearman": 0.4087287890277644
+      }
+    },
+    {
+      "key": "lineage_plus_mutation",
+      "label": "Lineage + mutations",
+      "development": {
+        "n": 354,
+        "rmse": 0.18519108693833491,
+        "mae": 0.1469628610889249,
+        "r2": 0.16252236971473466,
+        "spearman": 0.4257040635780342
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.16972827224717102,
+        "mae": 0.13858789214920006,
+        "r2": 0.26541886875749876,
+        "spearman": 0.5196265882350003
+      }
+    },
+    {
+      "key": "expression",
+      "label": "Expression (locked primary)",
+      "development": {
+        "n": 354,
+        "rmse": 0.15579979123939075,
+        "mae": 0.12339942359316303,
+        "r2": 0.4072565044676887,
+        "spearman": 0.6376604035793862
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.15057863932118723,
+        "mae": 0.12494238676574942,
+        "r2": 0.42182657660105227,
+        "spearman": 0.6342112114438831
+      }
+    },
+    {
+      "key": "lineage_plus_expression",
+      "label": "Lineage + expression",
+      "development": {
+        "n": 354,
+        "rmse": 0.1605856067757935,
+        "mae": 0.12717923674790035,
+        "r2": 0.3702817378996468,
+        "spearman": 0.6029162141817047
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.17174160537150085,
+        "mae": 0.13872946187009763,
+        "r2": 0.24788816197826602,
+        "spearman": 0.5442743030715113
+      }
+    },
+    {
+      "key": "expression_plus_mutation",
+      "label": "Expression + mutations",
+      "development": {
+        "n": 354,
+        "rmse": 0.15549138985425537,
+        "mae": 0.12314134490547467,
+        "r2": 0.4096008206819506,
+        "spearman": 0.6359799997139098
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.14978912138825545,
+        "mae": 0.12397528058913658,
+        "r2": 0.42787367038029644,
+        "spearman": 0.6469655021625457
+      }
+    },
+    {
+      "key": "lineage_plus_expression_plus_mutation",
+      "label": "Lineage + expression + mutations",
+      "development": {
+        "n": 354,
+        "rmse": 0.1605380710577768,
+        "mae": 0.12709477606465688,
+        "r2": 0.3706544945852326,
+        "spearman": 0.6007071766272045
+      },
+      "holdout": {
+        "n": 88,
+        "rmse": 0.17008077162431978,
+        "mae": 0.13648843407802025,
+        "r2": 0.2623644774491467,
+        "spearman": 0.5530964769806291
+      }
+    }
+  ],
+  "primary_sensitivity": [
+    {
+      "label": "All eligible curves",
+      "n": 88,
+      "rmse_improvement": 0.033388791573617765,
+      "interval": [
+        0.012093832910140174,
+        0.05370303099254534
+      ]
+    },
+    {
+      "label": "Curve-fit R\u00b2 \u2265 0",
+      "n": 75,
+      "rmse_improvement": 0.041267833571696,
+      "interval": [
+        0.020392165746305993,
+        0.06251746309981678
+      ]
+    },
+    {
+      "label": "Curve-fit R\u00b2 \u2265 0.5",
+      "n": 33,
+      "rmse_improvement": 0.049313766716648666,
+      "interval": [
+        0.01837654232044927,
+        0.08331542201578564
+      ]
+    }
+  ],
+  "secondary_comparisons": [
+    {
+      "label": "Lineage + modules vs lineage",
+      "n": 88,
+      "rmse_improvement": 0.008346244654769519,
+      "interval": [
+        0.00046952605738360617,
+        0.017436698408600727
+      ]
+    },
+    {
+      "label": "Expression + mutations vs expression",
+      "n": 88,
+      "rmse_improvement": 0.000789517932931777,
+      "interval": [
+        -0.0010182349497612452,
+        0.0025506624642612622
+      ]
+    },
+    {
+      "label": "Lineage + expression + mutations\nvs lineage + expression",
+      "n": 88,
+      "rmse_improvement": 0.0016608337471810675,
+      "interval": [
+        0.00019292802848987488,
+        0.003094272097186142
+      ]
+    }
+  ],
+  "mutation_panel": [
+    {
+      "module": "RAS_RAF",
+      "gene": "KRAS",
+      "hotspot": 73,
+      "damaging": 0
+    },
+    {
+      "module": "RAS_RAF",
+      "gene": "NRAS",
+      "hotspot": 17,
+      "damaging": 1
+    },
+    {
+      "module": "RAS_RAF",
+      "gene": "HRAS",
+      "hotspot": 6,
+      "damaging": 0
+    },
+    {
+      "module": "RAS_RAF",
+      "gene": "ARAF",
+      "hotspot": null,
+      "damaging": 3
+    },
+    {
+      "module": "RAS_RAF",
+      "gene": "BRAF",
+      "hotspot": 36,
+      "damaging": 7
+    },
+    {
+      "module": "RAS_RAF",
+      "gene": "RAF1",
+      "hotspot": 0,
+      "damaging": 2
+    },
+    {
+      "module": "MEK_ERK",
+      "gene": "MAP2K1",
+      "hotspot": 1,
+      "damaging": 1
+    },
+    {
+      "module": "MEK_ERK",
+      "gene": "MAP2K2",
+      "hotspot": null,
+      "damaging": null
+    },
+    {
+      "module": "MEK_ERK",
+      "gene": "MAPK1",
+      "hotspot": null,
+      "damaging": 0
+    },
+    {
+      "module": "MEK_ERK",
+      "gene": "MAPK3",
+      "hotspot": null,
+      "damaging": 3
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "PIK3CA",
+      "hotspot": 50,
+      "damaging": 1
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "PIK3CB",
+      "hotspot": 1,
+      "damaging": 6
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "PIK3CD",
+      "hotspot": 0,
+      "damaging": 3
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "PIK3R1",
+      "hotspot": 10,
+      "damaging": 17
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "PIK3R2",
+      "hotspot": null,
+      "damaging": 1
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "PIK3R3",
+      "hotspot": null,
+      "damaging": 4
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "AKT1",
+      "hotspot": 1,
+      "damaging": 0
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "AKT2",
+      "hotspot": null,
+      "damaging": 0
+    },
+    {
+      "module": "PI3K_AKT",
+      "gene": "AKT3",
+      "hotspot": null,
+      "damaging": 0
+    },
+    {
+      "module": "MTOR_C1_EFFECTORS",
+      "gene": "MTOR",
+      "hotspot": 1,
+      "damaging": 6
+    },
+    {
+      "module": "MTOR_C1_EFFECTORS",
+      "gene": "RPTOR",
+      "hotspot": null,
+      "damaging": 3
+    },
+    {
+      "module": "MTOR_C1_EFFECTORS",
+      "gene": "RHEB",
+      "hotspot": null,
+      "damaging": 0
+    },
+    {
+      "module": "MTOR_C1_EFFECTORS",
+      "gene": "MLST8",
+      "hotspot": null,
+      "damaging": 1
+    },
+    {
+      "module": "MTOR_C1_EFFECTORS",
+      "gene": "RPS6KB1",
+      "hotspot": null,
+      "damaging": 0
+    },
+    {
+      "module": "MTOR_C1_EFFECTORS",
+      "gene": "EIF4EBP1",
+      "hotspot": null,
+      "damaging": null
+    },
+    {
+      "module": "PI3K_MTOR_NEGATIVE_REGULATORS",
+      "gene": "PTEN",
+      "hotspot": 18,
+      "damaging": 45
+    },
+    {
+      "module": "PI3K_MTOR_NEGATIVE_REGULATORS",
+      "gene": "TSC1",
+      "hotspot": null,
+      "damaging": 3
+    },
+    {
+      "module": "PI3K_MTOR_NEGATIVE_REGULATORS",
+      "gene": "TSC2",
+      "hotspot": 2,
+      "damaging": 6
+    }
+  ],
+  "mutation_development_n": 354,
+  "development_eda": {
+    "auc": {
+      "n": 354,
+      "minimum": 0.2926840220455772,
+      "q1": 0.6534895096333564,
+      "median": 0.8638322120506575,
+      "q3": 1.0,
+      "maximum": 1.0
+    },
+    "exactly_one": 128,
+    "curve_r2_auc_spearman": -0.6370271516897823
+  },
+  "holdout_coverage": {
+    "models": 88,
+    "groups": 87,
+    "lineages": 17,
+    "mutation_complete": 88,
+    "primary_outside_range": 1
+  },
+  "source_sha256": {
+    "baseline": "44363ed0bacb844b5419257c3adde5420efae524280920e271781039a32ea8cb",
+    "expression": "6895be3d38296c838458324f1980a0d08838bc89c06088ecb5778e883600cb96",
+    "pathway": "16f16cef3996f29d38d4061c314c9687b57d65996f6ba63b7a87c5058946556c",
+    "mutation": "aa6f6e9f08a60201472b2ba06059746df8f84c7a4b1d786eaa937a780831a412",
+    "holdout": "1d932341842404dfab4495c874a14e307f3bf4d30b62249483da60840ced4324",
+    "eda": "d2ac57e4bff426ca14580870b964a458eca2798d88c66da5c229c5f28f2914e3"
+  },
+  "matplotlib_version": "3.11.0"
+}

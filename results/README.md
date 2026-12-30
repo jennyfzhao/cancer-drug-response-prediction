@@ -9,3 +9,4 @@
 - [E03b matched mutation regression](mutations/e03b_mutations.md) compares targeted hotspot/damaging mutation predictors and expression integration under the same nested CV; includes aggregate source provenance and coverage.
 - [Final evaluation protocol lock](final/final_protocol_v1.md) specifies the primary expression model, fixed final alphas and secondary comparisons. The protocol was committed before explicit evaluation.
 - [Locked internal holdout evaluation](final/holdout_v1.md) reports primary and secondary models with matched comparisons, conditional bootstrap intervals and sensitivity cohorts. No holdout-based retuning.
+- [Final scientific interpretation](final/interpretation_v1.md) summarizes locked results, paired uncertainty and mutation-panel coverage; figures are generated from aggregate reports only.
