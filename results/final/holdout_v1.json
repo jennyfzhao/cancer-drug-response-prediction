@@ -1,0 +1,942 @@
+{
+  "protocol": {
+    "version": "final_v1",
+    "cohort": "v1",
+    "primary_model": "expression",
+    "primary_comparator": "lineage",
+    "primary_metric": "rmse",
+    "secondary_models": [
+      "mean",
+      "lineage_plus_expression",
+      "modules",
+      "lineage_plus_modules",
+      "mutation",
+      "lineage_plus_mutation",
+      "expression_plus_mutation",
+      "lineage_plus_expression_plus_mutation"
+    ],
+    "metrics": [
+      "rmse",
+      "mae",
+      "r2",
+      "spearman"
+    ],
+    "sensitivity_minimum_curve_r2": [
+      0.0,
+      0.5
+    ],
+    "final_tuning": "pooled_RMSE_over_five_fixed_development_folds_larger_alpha_breaks_ties",
+    "prediction_clipping": false,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 42,
+    "mutation_coverage": "complete_matched_default_DNA_profiles_and_panel_calls; missing_holdout_profiles_excluded_only_from_mutation_comparisons",
+    "selection_rationale": "Expression-only ridge is the primary model because expression plus targeted mutations reduced development RMSE by only 0.000308 and the conditional paired interval included zero. Secondary models are descriptive ablations, not a new holdout-based selection contest."
+  },
+  "assignment_sha256": "0c3fa456b997e1ddb35e16ab55675a69016c9f29d1cd82d33780294b0987c640",
+  "holdout_outcomes_read": true,
+  "results": {
+    "primary": {
+      "n": 88,
+      "groups": 87,
+      "lineages": 17,
+      "metrics": {
+        "mean": {
+          "n": 88,
+          "rmse": 0.1983578727496448,
+          "mae": 0.1740943481474307,
+          "r2": -0.0032987526062993044,
+          "spearman": null
+        },
+        "lineage": {
+          "n": 88,
+          "rmse": 0.183967430894805,
+          "mae": 0.15281510561112685,
+          "r2": 0.1369950733950147,
+          "spearman": 0.3653342923475562
+        },
+        "expression": {
+          "n": 88,
+          "rmse": 0.15057863932118723,
+          "mae": 0.12494238676574942,
+          "r2": 0.42182657660105227,
+          "spearman": 0.6342112114438831
+        },
+        "lineage_plus_expression": {
+          "n": 88,
+          "rmse": 0.17174160537150085,
+          "mae": 0.13872946187009763,
+          "r2": 0.24788816197826602,
+          "spearman": 0.5442743030715113
+        },
+        "modules": {
+          "n": 88,
+          "rmse": 0.19024376579304145,
+          "mae": 0.16469492854030893,
+          "r2": 0.07710507867392224,
+          "spearman": 0.29254584133378725
+        },
+        "lineage_plus_modules": {
+          "n": 88,
+          "rmse": 0.17562118624003548,
+          "mae": 0.14374790752337513,
+          "r2": 0.21352449564784937,
+          "spearman": 0.4790978703861568
+        },
+        "mutation": {
+          "n": 88,
+          "rmse": 0.1862690581280578,
+          "mae": 0.15348246481864317,
+          "r2": 0.11526578047536762,
+          "spearman": 0.4087287890277644
+        },
+        "lineage_plus_mutation": {
+          "n": 88,
+          "rmse": 0.16972827224717102,
+          "mae": 0.13858789214920006,
+          "r2": 0.26541886875749876,
+          "spearman": 0.5196265882350003
+        },
+        "expression_plus_mutation": {
+          "n": 88,
+          "rmse": 0.14978912138825545,
+          "mae": 0.12397528058913658,
+          "r2": 0.42787367038029644,
+          "spearman": 0.6469655021625457
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 88,
+          "rmse": 0.17008077162431978,
+          "mae": 0.13648843407802025,
+          "r2": 0.2623644774491467,
+          "spearman": 0.5530964769806291
+        }
+      },
+      "unseen_lineage_fallback_n": 0,
+      "mutation_complete_n": 88,
+      "mutation_matched_metrics": {
+        "mean": {
+          "n": 88,
+          "rmse": 0.1983578727496448,
+          "mae": 0.1740943481474307,
+          "r2": -0.0032987526062993044,
+          "spearman": null
+        },
+        "lineage": {
+          "n": 88,
+          "rmse": 0.183967430894805,
+          "mae": 0.15281510561112685,
+          "r2": 0.1369950733950147,
+          "spearman": 0.3653342923475562
+        },
+        "expression": {
+          "n": 88,
+          "rmse": 0.15057863932118723,
+          "mae": 0.12494238676574942,
+          "r2": 0.42182657660105227,
+          "spearman": 0.6342112114438831
+        },
+        "lineage_plus_expression": {
+          "n": 88,
+          "rmse": 0.17174160537150085,
+          "mae": 0.13872946187009763,
+          "r2": 0.24788816197826602,
+          "spearman": 0.5442743030715113
+        },
+        "modules": {
+          "n": 88,
+          "rmse": 0.19024376579304145,
+          "mae": 0.16469492854030893,
+          "r2": 0.07710507867392224,
+          "spearman": 0.29254584133378725
+        },
+        "lineage_plus_modules": {
+          "n": 88,
+          "rmse": 0.17562118624003548,
+          "mae": 0.14374790752337513,
+          "r2": 0.21352449564784937,
+          "spearman": 0.4790978703861568
+        },
+        "mutation": {
+          "n": 88,
+          "rmse": 0.1862690581280578,
+          "mae": 0.15348246481864317,
+          "r2": 0.11526578047536762,
+          "spearman": 0.4087287890277644
+        },
+        "lineage_plus_mutation": {
+          "n": 88,
+          "rmse": 0.16972827224717102,
+          "mae": 0.13858789214920006,
+          "r2": 0.26541886875749876,
+          "spearman": 0.5196265882350003
+        },
+        "expression_plus_mutation": {
+          "n": 88,
+          "rmse": 0.14978912138825545,
+          "mae": 0.12397528058913658,
+          "r2": 0.42787367038029644,
+          "spearman": 0.6469655021625457
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 88,
+          "rmse": 0.17008077162431978,
+          "mae": 0.13648843407802025,
+          "r2": 0.2623644774491467,
+          "spearman": 0.5530964769806291
+        }
+      },
+      "predictions_outside_0_1": {
+        "mean": 0,
+        "lineage": 0,
+        "expression": 1,
+        "lineage_plus_expression": 4,
+        "modules": 0,
+        "lineage_plus_modules": 3,
+        "mutation": 0,
+        "lineage_plus_mutation": 0,
+        "expression_plus_mutation": 1,
+        "lineage_plus_expression_plus_mutation": 5
+      },
+      "comparisons": {
+        "primary_expression_vs_lineage": {
+          "n": 88,
+          "comparator": "lineage",
+          "model": "expression",
+          "comparator_metrics": {
+            "n": 88,
+            "rmse": 0.183967430894805,
+            "mae": 0.15281510561112685,
+            "r2": 0.1369950733950147,
+            "spearman": 0.3653342923475562
+          },
+          "model_metrics": {
+            "n": 88,
+            "rmse": 0.15057863932118723,
+            "mae": 0.12494238676574942,
+            "r2": 0.42182657660105227,
+            "spearman": 0.6342112114438831
+          },
+          "rmse_improvement": 0.033388791573617765,
+          "mae_improvement": 0.027872718845377426,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              0.012093832910140174,
+              0.05370303099254534
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              0.00971250458972685,
+              0.045958904732847895
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_modules_vs_lineage": {
+          "n": 88,
+          "comparator": "lineage",
+          "model": "lineage_plus_modules",
+          "comparator_metrics": {
+            "n": 88,
+            "rmse": 0.183967430894805,
+            "mae": 0.15281510561112685,
+            "r2": 0.1369950733950147,
+            "spearman": 0.3653342923475562
+          },
+          "model_metrics": {
+            "n": 88,
+            "rmse": 0.17562118624003548,
+            "mae": 0.14374790752337513,
+            "r2": 0.21352449564784937,
+            "spearman": 0.4790978703861568
+          },
+          "rmse_improvement": 0.008346244654769519,
+          "mae_improvement": 0.009067198087751721,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              0.00046952605738360617,
+              0.017436698408600727
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              0.0025246137689058858,
+              0.015821646096348372
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "expression_plus_mutation_vs_expression": {
+          "n": 88,
+          "comparator": "expression",
+          "model": "expression_plus_mutation",
+          "comparator_metrics": {
+            "n": 88,
+            "rmse": 0.15057863932118723,
+            "mae": 0.12494238676574942,
+            "r2": 0.42182657660105227,
+            "spearman": 0.6342112114438831
+          },
+          "model_metrics": {
+            "n": 88,
+            "rmse": 0.14978912138825545,
+            "mae": 0.12397528058913658,
+            "r2": 0.42787367038029644,
+            "spearman": 0.6469655021625457
+          },
+          "rmse_improvement": 0.000789517932931777,
+          "mae_improvement": 0.0009671061766128447,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.0010182349497612452,
+              0.0025506624642612622
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.0012374155499998976,
+              0.003115424134814685
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_expression_plus_mutation_vs_lineage_plus_expression": {
+          "n": 88,
+          "comparator": "lineage_plus_expression",
+          "model": "lineage_plus_expression_plus_mutation",
+          "comparator_metrics": {
+            "n": 88,
+            "rmse": 0.17174160537150085,
+            "mae": 0.13872946187009763,
+            "r2": 0.24788816197826602,
+            "spearman": 0.5442743030715113
+          },
+          "model_metrics": {
+            "n": 88,
+            "rmse": 0.17008077162431978,
+            "mae": 0.13648843407802025,
+            "r2": 0.2623644774491467,
+            "spearman": 0.5530964769806291
+          },
+          "rmse_improvement": 0.0016608337471810675,
+          "mae_improvement": 0.0022410277920773825,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              0.00019292802848987488,
+              0.003094272097186142
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              0.000561375819009833,
+              0.00395394874688196
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        }
+      }
+    },
+    "curve_r2_ge_0": {
+      "n": 75,
+      "groups": 75,
+      "lineages": 17,
+      "metrics": {
+        "mean": {
+          "n": 75,
+          "rmse": 0.20075116469599702,
+          "mae": 0.1757383251578615,
+          "r2": -0.0021197034787414637,
+          "spearman": null
+        },
+        "lineage": {
+          "n": 75,
+          "rmse": 0.19172850881455367,
+          "mae": 0.15952378226306038,
+          "r2": 0.08593549849726445,
+          "spearman": 0.32617303893746113
+        },
+        "expression": {
+          "n": 75,
+          "rmse": 0.15046067524285767,
+          "mae": 0.12275026046671608,
+          "r2": 0.4370763861431948,
+          "spearman": 0.6592129791311813
+        },
+        "lineage_plus_expression": {
+          "n": 75,
+          "rmse": 0.16883195320974698,
+          "mae": 0.13546009720420427,
+          "r2": 0.29121789574867907,
+          "spearman": 0.5364901031930361
+        },
+        "modules": {
+          "n": 75,
+          "rmse": 0.19242878606319258,
+          "mae": 0.16756614110843074,
+          "r2": 0.07924616951225272,
+          "spearman": 0.26674452260534653
+        },
+        "lineage_plus_modules": {
+          "n": 75,
+          "rmse": 0.18082947788010972,
+          "mae": 0.14938315244965672,
+          "r2": 0.18690383875040728,
+          "spearman": 0.45476226202340236
+        },
+        "mutation": {
+          "n": 75,
+          "rmse": 0.1953515529281206,
+          "mae": 0.16155653754905233,
+          "r2": 0.051063416464487976,
+          "spearman": 0.35804542826055336
+        },
+        "lineage_plus_mutation": {
+          "n": 75,
+          "rmse": 0.17990060686801107,
+          "mae": 0.14880606694331472,
+          "r2": 0.19523568462497054,
+          "spearman": 0.4669849020952178
+        },
+        "expression_plus_mutation": {
+          "n": 75,
+          "rmse": 0.1502321149272176,
+          "mae": 0.12217849066297809,
+          "r2": 0.43878532803592474,
+          "spearman": 0.6562701941193692
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 75,
+          "rmse": 0.16795755061719614,
+          "mae": 0.1343415522526483,
+          "r2": 0.29854063278601195,
+          "spearman": 0.5389667044406008
+        }
+      },
+      "unseen_lineage_fallback_n": 0,
+      "mutation_complete_n": 75,
+      "mutation_matched_metrics": {
+        "mean": {
+          "n": 75,
+          "rmse": 0.20075116469599702,
+          "mae": 0.1757383251578615,
+          "r2": -0.0021197034787414637,
+          "spearman": null
+        },
+        "lineage": {
+          "n": 75,
+          "rmse": 0.19172850881455367,
+          "mae": 0.15952378226306038,
+          "r2": 0.08593549849726445,
+          "spearman": 0.32617303893746113
+        },
+        "expression": {
+          "n": 75,
+          "rmse": 0.15046067524285767,
+          "mae": 0.12275026046671608,
+          "r2": 0.4370763861431948,
+          "spearman": 0.6592129791311813
+        },
+        "lineage_plus_expression": {
+          "n": 75,
+          "rmse": 0.16883195320974698,
+          "mae": 0.13546009720420427,
+          "r2": 0.29121789574867907,
+          "spearman": 0.5364901031930361
+        },
+        "modules": {
+          "n": 75,
+          "rmse": 0.19242878606319258,
+          "mae": 0.16756614110843074,
+          "r2": 0.07924616951225272,
+          "spearman": 0.26674452260534653
+        },
+        "lineage_plus_modules": {
+          "n": 75,
+          "rmse": 0.18082947788010972,
+          "mae": 0.14938315244965672,
+          "r2": 0.18690383875040728,
+          "spearman": 0.45476226202340236
+        },
+        "mutation": {
+          "n": 75,
+          "rmse": 0.1953515529281206,
+          "mae": 0.16155653754905233,
+          "r2": 0.051063416464487976,
+          "spearman": 0.35804542826055336
+        },
+        "lineage_plus_mutation": {
+          "n": 75,
+          "rmse": 0.17990060686801107,
+          "mae": 0.14880606694331472,
+          "r2": 0.19523568462497054,
+          "spearman": 0.4669849020952178
+        },
+        "expression_plus_mutation": {
+          "n": 75,
+          "rmse": 0.1502321149272176,
+          "mae": 0.12217849066297809,
+          "r2": 0.43878532803592474,
+          "spearman": 0.6562701941193692
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 75,
+          "rmse": 0.16795755061719614,
+          "mae": 0.1343415522526483,
+          "r2": 0.29854063278601195,
+          "spearman": 0.5389667044406008
+        }
+      },
+      "predictions_outside_0_1": {
+        "mean": 0,
+        "lineage": 0,
+        "expression": 0,
+        "lineage_plus_expression": 2,
+        "modules": 0,
+        "lineage_plus_modules": 1,
+        "mutation": 0,
+        "lineage_plus_mutation": 2,
+        "expression_plus_mutation": 0,
+        "lineage_plus_expression_plus_mutation": 2
+      },
+      "comparisons": {
+        "primary_expression_vs_lineage": {
+          "n": 75,
+          "comparator": "lineage",
+          "model": "expression",
+          "comparator_metrics": {
+            "n": 75,
+            "rmse": 0.19172850881455367,
+            "mae": 0.15952378226306038,
+            "r2": 0.08593549849726445,
+            "spearman": 0.32617303893746113
+          },
+          "model_metrics": {
+            "n": 75,
+            "rmse": 0.15046067524285767,
+            "mae": 0.12275026046671608,
+            "r2": 0.4370763861431948,
+            "spearman": 0.6592129791311813
+          },
+          "rmse_improvement": 0.041267833571696,
+          "mae_improvement": 0.0367735217963443,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              0.020392165746305993,
+              0.06251746309981678
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              0.018264604633880334,
+              0.056499231752314395
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_modules_vs_lineage": {
+          "n": 75,
+          "comparator": "lineage",
+          "model": "lineage_plus_modules",
+          "comparator_metrics": {
+            "n": 75,
+            "rmse": 0.19172850881455367,
+            "mae": 0.15952378226306038,
+            "r2": 0.08593549849726445,
+            "spearman": 0.32617303893746113
+          },
+          "model_metrics": {
+            "n": 75,
+            "rmse": 0.18082947788010972,
+            "mae": 0.14938315244965672,
+            "r2": 0.18690383875040728,
+            "spearman": 0.45476226202340236
+          },
+          "rmse_improvement": 0.010899030934443943,
+          "mae_improvement": 0.010140629813403662,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              0.002791250142967352,
+              0.01887483008920352
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              0.0030259081560334924,
+              0.017341602553793963
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "expression_plus_mutation_vs_expression": {
+          "n": 75,
+          "comparator": "expression",
+          "model": "expression_plus_mutation",
+          "comparator_metrics": {
+            "n": 75,
+            "rmse": 0.15046067524285767,
+            "mae": 0.12275026046671608,
+            "r2": 0.4370763861431948,
+            "spearman": 0.6592129791311813
+          },
+          "model_metrics": {
+            "n": 75,
+            "rmse": 0.1502321149272176,
+            "mae": 0.12217849066297809,
+            "r2": 0.43878532803592474,
+            "spearman": 0.6562701941193692
+          },
+          "rmse_improvement": 0.0002285603156400584,
+          "mae_improvement": 0.0005717698037379926,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.001913446139553622,
+              0.0021222334159195977
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.0017076213569167484,
+              0.0026771125418135963
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_expression_plus_mutation_vs_lineage_plus_expression": {
+          "n": 75,
+          "comparator": "lineage_plus_expression",
+          "model": "lineage_plus_expression_plus_mutation",
+          "comparator_metrics": {
+            "n": 75,
+            "rmse": 0.16883195320974698,
+            "mae": 0.13546009720420427,
+            "r2": 0.29121789574867907,
+            "spearman": 0.5364901031930361
+          },
+          "model_metrics": {
+            "n": 75,
+            "rmse": 0.16795755061719614,
+            "mae": 0.1343415522526483,
+            "r2": 0.29854063278601195,
+            "spearman": 0.5389667044406008
+          },
+          "rmse_improvement": 0.0008744025925508381,
+          "mae_improvement": 0.001118544951555972,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.0009053127545754671,
+              0.0023848477688462955
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.0006720508738245983,
+              0.002806247111436635
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        }
+      }
+    },
+    "curve_r2_ge_0.5": {
+      "n": 33,
+      "groups": 33,
+      "lineages": 12,
+      "metrics": {
+        "mean": {
+          "n": 33,
+          "rmse": 0.18000335345731763,
+          "mae": 0.14886435707066087,
+          "r2": -0.031327556178887495,
+          "spearman": null
+        },
+        "lineage": {
+          "n": 33,
+          "rmse": 0.1849654976636953,
+          "mae": 0.1469948847174215,
+          "r2": -0.0889724191914234,
+          "spearman": 0.34784688174260386
+        },
+        "expression": {
+          "n": 33,
+          "rmse": 0.13565173094704663,
+          "mae": 0.10214379003226373,
+          "r2": 0.4142853195524636,
+          "spearman": 0.6945980016996137
+        },
+        "lineage_plus_expression": {
+          "n": 33,
+          "rmse": 0.14860796840611362,
+          "mae": 0.11232007685097839,
+          "r2": 0.2970577877363082,
+          "spearman": 0.5549424920874834
+        },
+        "modules": {
+          "n": 33,
+          "rmse": 0.17872982447024457,
+          "mae": 0.14768407686883744,
+          "r2": -0.016785835141055694,
+          "spearman": 0.2497073962286355
+        },
+        "lineage_plus_modules": {
+          "n": 33,
+          "rmse": 0.1832641308096807,
+          "mae": 0.14628751148721572,
+          "r2": -0.06903118072007208,
+          "spearman": 0.3314936767080747
+        },
+        "mutation": {
+          "n": 33,
+          "rmse": 0.1721335016334894,
+          "mae": 0.13943389428876987,
+          "r2": 0.056881559137217264,
+          "spearman": 0.3278786127227725
+        },
+        "lineage_plus_mutation": {
+          "n": 33,
+          "rmse": 0.17624035493673285,
+          "mae": 0.1405461698268856,
+          "r2": 0.011341857999514815,
+          "spearman": 0.3322440720737484
+        },
+        "expression_plus_mutation": {
+          "n": 33,
+          "rmse": 0.13528804607400471,
+          "mae": 0.10188733576131272,
+          "r2": 0.41742173393234805,
+          "spearman": 0.7210238346561605
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 33,
+          "rmse": 0.1482253717351338,
+          "mae": 0.11212397326719627,
+          "r2": 0.3006726295367732,
+          "spearman": 0.5559460047314029
+        }
+      },
+      "unseen_lineage_fallback_n": 0,
+      "mutation_complete_n": 33,
+      "mutation_matched_metrics": {
+        "mean": {
+          "n": 33,
+          "rmse": 0.18000335345731763,
+          "mae": 0.14886435707066087,
+          "r2": -0.031327556178887495,
+          "spearman": null
+        },
+        "lineage": {
+          "n": 33,
+          "rmse": 0.1849654976636953,
+          "mae": 0.1469948847174215,
+          "r2": -0.0889724191914234,
+          "spearman": 0.34784688174260386
+        },
+        "expression": {
+          "n": 33,
+          "rmse": 0.13565173094704663,
+          "mae": 0.10214379003226373,
+          "r2": 0.4142853195524636,
+          "spearman": 0.6945980016996137
+        },
+        "lineage_plus_expression": {
+          "n": 33,
+          "rmse": 0.14860796840611362,
+          "mae": 0.11232007685097839,
+          "r2": 0.2970577877363082,
+          "spearman": 0.5549424920874834
+        },
+        "modules": {
+          "n": 33,
+          "rmse": 0.17872982447024457,
+          "mae": 0.14768407686883744,
+          "r2": -0.016785835141055694,
+          "spearman": 0.2497073962286355
+        },
+        "lineage_plus_modules": {
+          "n": 33,
+          "rmse": 0.1832641308096807,
+          "mae": 0.14628751148721572,
+          "r2": -0.06903118072007208,
+          "spearman": 0.3314936767080747
+        },
+        "mutation": {
+          "n": 33,
+          "rmse": 0.1721335016334894,
+          "mae": 0.13943389428876987,
+          "r2": 0.056881559137217264,
+          "spearman": 0.3278786127227725
+        },
+        "lineage_plus_mutation": {
+          "n": 33,
+          "rmse": 0.17624035493673285,
+          "mae": 0.1405461698268856,
+          "r2": 0.011341857999514815,
+          "spearman": 0.3322440720737484
+        },
+        "expression_plus_mutation": {
+          "n": 33,
+          "rmse": 0.13528804607400471,
+          "mae": 0.10188733576131272,
+          "r2": 0.41742173393234805,
+          "spearman": 0.7210238346561605
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "n": 33,
+          "rmse": 0.1482253717351338,
+          "mae": 0.11212397326719627,
+          "r2": 0.3006726295367732,
+          "spearman": 0.5559460047314029
+        }
+      },
+      "predictions_outside_0_1": {
+        "mean": 0,
+        "lineage": 0,
+        "expression": 0,
+        "lineage_plus_expression": 0,
+        "modules": 0,
+        "lineage_plus_modules": 0,
+        "mutation": 0,
+        "lineage_plus_mutation": 0,
+        "expression_plus_mutation": 0,
+        "lineage_plus_expression_plus_mutation": 0
+      },
+      "comparisons": {
+        "primary_expression_vs_lineage": {
+          "n": 33,
+          "comparator": "lineage",
+          "model": "expression",
+          "comparator_metrics": {
+            "n": 33,
+            "rmse": 0.1849654976636953,
+            "mae": 0.1469948847174215,
+            "r2": -0.0889724191914234,
+            "spearman": 0.34784688174260386
+          },
+          "model_metrics": {
+            "n": 33,
+            "rmse": 0.13565173094704663,
+            "mae": 0.10214379003226373,
+            "r2": 0.4142853195524636,
+            "spearman": 0.6945980016996137
+          },
+          "rmse_improvement": 0.049313766716648666,
+          "mae_improvement": 0.04485109468515777,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              0.01837654232044927,
+              0.08331542201578564
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              0.01965193332294564,
+              0.07229965866549613
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_modules_vs_lineage": {
+          "n": 33,
+          "comparator": "lineage",
+          "model": "lineage_plus_modules",
+          "comparator_metrics": {
+            "n": 33,
+            "rmse": 0.1849654976636953,
+            "mae": 0.1469948847174215,
+            "r2": -0.0889724191914234,
+            "spearman": 0.34784688174260386
+          },
+          "model_metrics": {
+            "n": 33,
+            "rmse": 0.1832641308096807,
+            "mae": 0.14628751148721572,
+            "r2": -0.06903118072007208,
+            "spearman": 0.3314936767080747
+          },
+          "rmse_improvement": 0.001701366854014591,
+          "mae_improvement": 0.0007073732302057822,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.0018531579263012133,
+              0.005376794930871181
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.0022282269574397454,
+              0.0036788195274332774
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "expression_plus_mutation_vs_expression": {
+          "n": 33,
+          "comparator": "expression",
+          "model": "expression_plus_mutation",
+          "comparator_metrics": {
+            "n": 33,
+            "rmse": 0.13565173094704663,
+            "mae": 0.10214379003226373,
+            "r2": 0.4142853195524636,
+            "spearman": 0.6945980016996137
+          },
+          "model_metrics": {
+            "n": 33,
+            "rmse": 0.13528804607400471,
+            "mae": 0.10188733576131272,
+            "r2": 0.41742173393234805,
+            "spearman": 0.7210238346561605
+          },
+          "rmse_improvement": 0.00036368487304191954,
+          "mae_improvement": 0.0002564542709510148,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.0006972550311621715,
+              0.0012619760951784035
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.000774902899570704,
+              0.0012745221189173772
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        },
+        "lineage_plus_expression_plus_mutation_vs_lineage_plus_expression": {
+          "n": 33,
+          "comparator": "lineage_plus_expression",
+          "model": "lineage_plus_expression_plus_mutation",
+          "comparator_metrics": {
+            "n": 33,
+            "rmse": 0.14860796840611362,
+            "mae": 0.11232007685097839,
+            "r2": 0.2970577877363082,
+            "spearman": 0.5549424920874834
+          },
+          "model_metrics": {
+            "n": 33,
+            "rmse": 0.1482253717351338,
+            "mae": 0.11212397326719627,
+            "r2": 0.3006726295367732,
+            "spearman": 0.5559460047314029
+          },
+          "rmse_improvement": 0.0003825966709798123,
+          "mae_improvement": 0.0001961035837821229,
+          "conditional_paired_bootstrap": {
+            "replicates": 2000,
+            "seed": 42,
+            "rmse_improvement_95pct_percentile_interval": [
+              -0.0011136642262638107,
+              0.0019034877364717047
+            ],
+            "mae_improvement_95pct_percentile_interval": [
+              -0.001107951374307997,
+              0.0015440664723951679
+            ],
+            "interpretation": "Conditional on fixed cross-validated predictions; not a full model-refitting or external-validation interval."
+          }
+        }
+      }
+    }
+  }
+}

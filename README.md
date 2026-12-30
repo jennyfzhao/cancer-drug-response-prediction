@@ -1,12 +1,12 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Final evaluation protocol locked — holdout evaluation pending
+**Status:** Locked internal holdout evaluation complete
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
 
-The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; core expression modules and targeted mutation models are also evaluated; the final evaluation protocol is locked and holdout evaluation remains pending.
+The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; core expression modules and targeted mutation models are also evaluated; the locked internal holdout evaluation is also complete.
 
 ## Workflow
 
@@ -32,7 +32,7 @@ flowchart TD
 | 2 | Do mutation and expression features improve a baseline? | Complete |
 | 3 | Do pathway features explain additional variability? | Complete |
 | 4 | Are nonlinear/interacting features useful? | Deferred to future work |
-| 5 | Do predictions generalize to new lineages and a separate screen? | External transfer deferred; internal holdout next |
+| 5 | How well do the locked models predict the internal holdout? | Complete; external transfer deferred |
 
 ## Reproduce phase 0
 
@@ -223,11 +223,43 @@ Reproduce E02a and E03a first to generate the local matched OOF records and pane
 
 We designate **expression-only ridge** as the primary final model, with lineage-only mean as the primary comparator and RMSE as the primary metric. Adding targeted mutations yielded a development RMSE increment of only 0.000308, with a conditional paired uncertainty interval spanning zero. The simpler expression model is selected before holdout evaluation; all earlier feature ablations remain descriptive secondary comparisons.
 
-Final alphas were selected from the fixed six-value grid using five development folds and pooled RMSE (larger alpha breaks ties). The primary expression alpha is 1,000; all model/cohort-specific final parameters and source/code hashes are locked in the JSON. This tuning CV is not an unbiased performance estimate; the earlier nested OOF results remain the development benchmark. The 88 holdout labels and profiles have not been used for model selection.
+Final alphas were selected from the fixed six-value grid using five development folds and pooled RMSE (larger alpha breaks ties). The primary expression alpha is 1,000; all model/cohort-specific final parameters and source/code hashes are locked in the JSON. This tuning CV is not an unbiased performance estimate; the earlier nested OOF results remain the development benchmark. The 88 holdout labels and profiles were not used for model selection.
 
 ```bash
 python3 src/lock_final_protocol.py
 python3 -m unittest discover -s tests
 ```
 
-The lock fails if its sources, code or results change. Step 14B will fit the fixed-alpha pipelines using development data and save label-free holdout predictions before explicitly reading labels. The evaluation script is prepared and synthetic tests passed, but actual holdout evaluation has not been run. Do not execute it until reviewing and committing the lock. No holdout-based retuning is allowed. Nonlinear models and external/held-out-lineage validation are deferred beyond the current ridge-based study; internal evaluation is not external validation.
+The lock fails if its sources, code or results change. Step 14B will fit the fixed-alpha pipelines using development data and save label-free holdout predictions before explicitly reading labels. The evaluation script passed synthetic tests and was executed once after review and commit of the lock (step 14B below). No holdout-based retuning is allowed. Nonlinear models and external/held-out-lineage validation are deferred beyond the current ridge-based study; internal evaluation is not external validation.
+
+
+## Final internal holdout results (step 14B)
+
+[Held-out evaluation report](results/final/holdout_v1.md) | [Aggregate metrics and matched comparisons](results/final/holdout_v1.json)
+
+After the final protocol was committed, the eight fixed-alpha ridge models and two baselines were fit using development data. All predictions for the 88-model holdout and prespecified sensitivity models were persisted locally **before** reading held-out outcomes. The evaluator checked holdout roster membership and verified the labels against the original response source. All 88 models had complete matched mutation features (87 patient/sample groups, 17 represented lineages). No model tuning or selection was performed after opening the holdout.
+
+| Model | Holdout RMSE ↓ | MAE ↓ | Predictive R² ↑ | Spearman ↑ |
+|---|---:|---:|---:|---:|
+| Global mean | 0.1984 | 0.1741 | −0.0033 | undefined |
+| Lineage mean (primary comparator) | 0.1840 | 0.1528 | 0.1370 | 0.3653 |
+| **Expression-only ridge (locked primary)** | **0.1506** | **0.1249** | **0.4218** | **0.6342** |
+| Lineage + expression | 0.1717 | 0.1387 | 0.2479 | 0.5443 |
+| Modules-only | 0.1902 | 0.1647 | 0.0771 | 0.2925 |
+| Lineage + modules | 0.1756 | 0.1437 | 0.2135 | 0.4791 |
+| Mutation-only | 0.1863 | 0.1535 | 0.1153 | 0.4087 |
+| Lineage + mutation | 0.1697 | 0.1386 | 0.2654 | 0.5196 |
+| Expression + mutation | 0.1498 | 0.1240 | 0.4279 | 0.6470 |
+| Lineage + expression + mutation | 0.1701 | 0.1365 | 0.2624 | 0.5531 |
+
+The locked primary expression model reduced RMSE by **18.1%** relative to lineage alone (absolute improvement 0.0334; 95% conditional paired patient/sample-group bootstrap interval 0.0121–0.0537). MAE improved by 0.0279 (interval 0.0097–0.0460). The primary comparison also favored expression in both prespecified curve-quality subsets (n=75 and n=33). The secondary expression + mutation model gave only 0.0008 incremental RMSE improvement over expression alone (interval −0.0010–0.0026), consistent with the limited additional mutation signal in development. It is not promoted based on holdout performance.
+
+One primary-model prediction was outside the observed [0,1] AUC range and was retained according to the frozen no-clipping protocol. There were no unseen-lineage fallbacks in the primary holdout. These are internal holdout estimates (aggregate feasibility summaries predated splitting), not external validation, clinical outcomes or causal biomarker evidence.
+
+For provenance, the one-time script was run after committing the lock:
+
+```bash
+python3 src/evaluate_holdout.py --evaluate-frozen-holdout
+```
+
+**Do not rerun on this workspace.** The evaluator refuses an existing holdout evaluation/access marker. The versioned reports are the preserved results; individual predictions remain local and Git-ignored. A fresh reproduction requires the same source files, locked code and dependencies. Further model selection on these holdout outcomes would require a new independent validation set.
