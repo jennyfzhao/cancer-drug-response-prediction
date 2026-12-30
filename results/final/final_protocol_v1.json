@@ -1,0 +1,377 @@
+{
+  "protocol": {
+    "version": "final_v1",
+    "cohort": "v1",
+    "primary_model": "expression",
+    "primary_comparator": "lineage",
+    "primary_metric": "rmse",
+    "secondary_models": [
+      "mean",
+      "lineage_plus_expression",
+      "modules",
+      "lineage_plus_modules",
+      "mutation",
+      "lineage_plus_mutation",
+      "expression_plus_mutation",
+      "lineage_plus_expression_plus_mutation"
+    ],
+    "metrics": [
+      "rmse",
+      "mae",
+      "r2",
+      "spearman"
+    ],
+    "sensitivity_minimum_curve_r2": [
+      0.0,
+      0.5
+    ],
+    "final_tuning": "pooled_RMSE_over_five_fixed_development_folds_larger_alpha_breaks_ties",
+    "prediction_clipping": false,
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 42,
+    "mutation_coverage": "complete_matched_default_DNA_profiles_and_panel_calls; missing_holdout_profiles_excluded_only_from_mutation_comparisons",
+    "selection_rationale": "Expression-only ridge is the primary model because expression plus targeted mutations reduced development RMSE by only 0.000308 and the conditional paired interval included zero. Secondary models are descriptive ablations, not a new holdout-based selection contest."
+  },
+  "assignment_sha256": "0c3fa456b997e1ddb35e16ab55675a69016c9f29d1cd82d33780294b0987c640",
+  "development_sha256": "47c3c985b188473cb7737489ce2500278ceb04b14f1da4b5879aa538f0997ece",
+  "sources": {
+    "expression": {
+      "path": "data/raw/depmap_26q3/OmicsExpressionTPMLogp1HumanProteinCodingGenes.csv",
+      "bytes": 394997160,
+      "sha256": "252d1fedc7014953b19ffe5d68151b4df973c8078b12c9e5ccd97e292548d177"
+    },
+    "mutation": {
+      "hotspot": {
+        "path": "data/raw/depmap_26q3/OmicsSomaticMutationsMatrixHotspot.csv",
+        "bytes": 2701956,
+        "sha256": "0cbdacdce2355d2dd600d3741a36ae093dbe77d7bee44bde97411b1e96973058"
+      },
+      "damaging": {
+        "path": "data/raw/depmap_26q3/OmicsSomaticMutationsMatrixDamaging.csv",
+        "bytes": 300957482,
+        "sha256": "736b7a82b4d1f234dc597a409d104186c282f01b0caa56365c27ff987ae49e20"
+      },
+      "profiles": {
+        "path": "data/raw/depmap_26q3/OmicsProfiles.csv",
+        "bytes": 882568,
+        "sha256": "4241e537f0b23139c0e525b4d78fb53ee65c5507771a33e2cd5debd78f7179ea"
+      }
+    }
+  },
+  "provenance_sha256": {
+    "src/lock_final_protocol.py": "5c4cc2c2115a122cb4c8bf06d1ae57f12783400e0ca2b6c6838cb477dc465087",
+    "src/evaluate_holdout.py": "d0a280735ebf85f1b5905e5c07c25af21d5d9cc2b7a6399458f4b044273bbee8",
+    "src/run_expression.py": "55485f42325766862af592a7e9c92b3c42252fa976e488575c3a069a5170566b",
+    "src/run_mutations.py": "39b7d3722d28778efddf7ad9edc55e6813c5f453f72d76e902574a8b01b5569d",
+    "src/run_pathway_modules.py": "eb38673473e6699d1e889a759f3e93c2e5f80611d7cbee004a5e6658379b9e45",
+    "src/run_baselines.py": "26d23c1ffae8176bae2396de9c2a9ed9a21cfb4bff4303ab6fb9caeaddc79052",
+    "src/explore_response.py": "c5e46034273b94cdb515584628630369327a2113ea103eee437d772eaa104a95",
+    "src/audit_inputs.py": "2cc6645567ac15568ae2f16dad05db95e8af5a8320c94928aa35054b2134180a",
+    "src/audit_screens.py": "4c5e226d7a8650ee6f909ac9d9d02509a3449c37e5f1e7b87457270da7c165e4",
+    "src/audit_cohort.py": "7e00260b19662efa3b14474df18f065d26b3f8109d3efc7cbcd95bca62807a85",
+    "config/cohort_v1.json": "18a779ae04d9d6fe816b6ee0d66e29d53ea2fb707bc2b2cfa8d5783bef3fd9b7",
+    "config/e02_expression.json": "e577087c0953622631fcf57b9981ca529a792d2fc9b93c7964dbc732adfacd59",
+    "config/e03a_pathway_modules.json": "9810ee54970fd3f4420e2459c753f49e14757cff3367e3b6248d6e7ccf540d29",
+    "config/e03b_mutations.json": "44047ccfa07ce7a694935d875e8c8c7edfa19c6cda848bf0ac3a3ee38a22a16e",
+    "config/final_evaluation_v1.json": "d2860b4401cff69f786bf0318e38137658e489c0a85a022b265e54fc3220bbd7",
+    "requirements-ml.txt": "60bd776ae79cee2d03ff63fd5a1fe2a816ff2a24c8a065faf4cc5d394e1914f9",
+    "results/audit/split_v1.json": "d1b5d31f4b49cbba2b04f3f0fcca561c19e5c4b90c18de5c9a8fc6fd6ac66131",
+    "results/baselines/e01_baselines.json": "44363ed0bacb844b5419257c3adde5420efae524280920e271781039a32ea8cb",
+    "results/expression/e02a_expression.json": "6895be3d38296c838458324f1980a0d08838bc89c06088ecb5778e883600cb96",
+    "results/pathways/e03a_modules.json": "16f16cef3996f29d38d4061c314c9687b57d65996f6ba63b7a87c5058946556c",
+    "results/mutations/e03b_mutations.json": "aa6f6e9f08a60201472b2ba06059746df8f84c7a4b1d786eaa937a780831a412"
+  },
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scikit_learn": "1.9.0"
+  },
+  "holdout_assignment_count": 88,
+  "holdout_outcomes_read": false,
+  "experiments": {
+    "primary": {
+      "minimum_curve_r2": null,
+      "development_models": 354,
+      "development_groups": 349,
+      "models": {
+        "expression": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.1761913134690623,
+            "1": 0.1758872136442982,
+            "10": 0.17318003158969966,
+            "100": 0.16106693584367207,
+            "1000": 0.15579979123939075,
+            "10000": 0.17194055106026868
+          }
+        },
+        "lineage_plus_expression": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.18211955060428564,
+            "1": 0.18193875312897917,
+            "10": 0.18025883469447682,
+            "100": 0.17063437503535578,
+            "1000": 0.1605856067757935,
+            "10000": 0.16894640973084332
+          }
+        },
+        "modules": {
+          "alpha": 100,
+          "tuning_rmse": {
+            "0.1": 0.1971936294954891,
+            "1": 0.19717957975901917,
+            "10": 0.1970680269013974,
+            "100": 0.1970368803658812,
+            "1000": 0.19929531013480625,
+            "10000": 0.20241973630496723
+          }
+        },
+        "lineage_plus_modules": {
+          "alpha": 100,
+          "tuning_rmse": {
+            "0.1": 0.17884191940827082,
+            "1": 0.17882021020134686,
+            "10": 0.1786287472101883,
+            "100": 0.17786541618999044,
+            "1000": 0.17865585043288132,
+            "10000": 0.1814581877871698
+          }
+        },
+        "mutation": {
+          "alpha": 10,
+          "tuning_rmse": {
+            "0.1": 0.18539304402252155,
+            "1": 0.18535642044915882,
+            "10": 0.18505604947194157,
+            "100": 0.18523900510747227,
+            "1000": 0.19564115787732103,
+            "10000": 0.2021768522790662
+          }
+        },
+        "lineage_plus_mutation": {
+          "alpha": 100,
+          "tuning_rmse": {
+            "0.1": 0.18197806531524102,
+            "1": 0.1819309742042669,
+            "10": 0.18150919408499672,
+            "100": 0.17978956939275723,
+            "1000": 0.18076103864080936,
+            "10000": 0.18204790198191376
+          }
+        },
+        "expression_plus_mutation": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.17576722475230544,
+            "1": 0.17547702107250207,
+            "10": 0.17287973597612635,
+            "100": 0.160951512038658,
+            "1000": 0.15549138985425534,
+            "10000": 0.17165732039497003
+          }
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.18100840721159556,
+            "1": 0.18083904165750522,
+            "10": 0.17926353591516903,
+            "100": 0.17017667476394535,
+            "1000": 0.16053807105777676,
+            "10000": 0.1688743480084362
+          }
+        }
+      }
+    },
+    "curve_r2_ge_0": {
+      "minimum_curve_r2": 0.0,
+      "development_models": 313,
+      "development_groups": 310,
+      "models": {
+        "expression": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.17816979116671489,
+            "1": 0.17795898963823445,
+            "10": 0.17605792955446412,
+            "100": 0.16671370748634062,
+            "1000": 0.16005293602775952,
+            "10000": 0.17522217109524196
+          }
+        },
+        "lineage_plus_expression": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.18673274868397072,
+            "1": 0.18658296551316886,
+            "10": 0.18517933398049646,
+            "100": 0.1766464377902212,
+            "1000": 0.165732338538815,
+            "10000": 0.17372983881934892
+          }
+        },
+        "modules": {
+          "alpha": 100,
+          "tuning_rmse": {
+            "0.1": 0.1998833394181478,
+            "1": 0.1998594178703582,
+            "10": 0.19967105656879805,
+            "100": 0.1995373069574016,
+            "1000": 0.20201821706013146,
+            "10000": 0.20508203299396915
+          }
+        },
+        "lineage_plus_modules": {
+          "alpha": 100,
+          "tuning_rmse": {
+            "0.1": 0.1841809927146548,
+            "1": 0.18414710515812838,
+            "10": 0.1838501734803533,
+            "100": 0.18268301269466664,
+            "1000": 0.18338565323283273,
+            "10000": 0.1862985830892899
+          }
+        },
+        "mutation": {
+          "alpha": 10,
+          "tuning_rmse": {
+            "0.1": 0.18507051879329958,
+            "1": 0.1850594930440279,
+            "10": 0.18500882213907363,
+            "100": 0.18692076905543883,
+            "1000": 0.19888566307744832,
+            "10000": 0.20491343950746402
+          }
+        },
+        "lineage_plus_mutation": {
+          "alpha": 10,
+          "tuning_rmse": {
+            "0.1": 0.18175539756288428,
+            "1": 0.18174263594666154,
+            "10": 0.18164866892605275,
+            "100": 0.18197454050778553,
+            "1000": 0.1852312137232805,
+            "10000": 0.1868465275605576
+          }
+        },
+        "expression_plus_mutation": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.17789894539300696,
+            "1": 0.17768924775024336,
+            "10": 0.17579204648308708,
+            "100": 0.16635903596318846,
+            "1000": 0.15968302014639668,
+            "10000": 0.17494637273694444
+          }
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.18673557734630122,
+            "1": 0.1865889323382399,
+            "10": 0.1852129524057922,
+            "100": 0.17677478724137594,
+            "1000": 0.1656827752815849,
+            "10000": 0.17362411018070525
+          }
+        }
+      }
+    },
+    "curve_r2_ge_0.5": {
+      "minimum_curve_r2": 0.5,
+      "development_models": 146,
+      "development_groups": 145,
+      "models": {
+        "expression": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.17717227271072214,
+            "1": 0.17708241050376175,
+            "10": 0.17624787018888546,
+            "100": 0.17153376074001425,
+            "1000": 0.16793217465038654,
+            "10000": 0.18075839936742572
+          }
+        },
+        "lineage_plus_expression": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.19578644673793086,
+            "1": 0.19574226138270767,
+            "10": 0.19531718372633494,
+            "100": 0.1922806881609588,
+            "1000": 0.18782332901293297,
+            "10000": 0.19575596827636219
+          }
+        },
+        "modules": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.20027486974366718,
+            "1": 0.20006530625746427,
+            "10": 0.19861150288290647,
+            "100": 0.19613596159992344,
+            "1000": 0.1958055397897418,
+            "10000": 0.19587137322432296
+          }
+        },
+        "lineage_plus_modules": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.21033593695079192,
+            "1": 0.2101066302858399,
+            "10": 0.2083116739185597,
+            "100": 0.20362572240841653,
+            "1000": 0.20339601004225855,
+            "10000": 0.2045059569368997
+          }
+        },
+        "mutation": {
+          "alpha": 100,
+          "tuning_rmse": {
+            "0.1": 0.19702681997839097,
+            "1": 0.1965117006780271,
+            "10": 0.19308362190938616,
+            "100": 0.18909683975468827,
+            "1000": 0.1938579031295222,
+            "10000": 0.19564184990352104
+          }
+        },
+        "lineage_plus_mutation": {
+          "alpha": 100,
+          "tuning_rmse": {
+            "0.1": 0.23603606216169346,
+            "1": 0.23371598133143126,
+            "10": 0.219996718018857,
+            "100": 0.2030761839537337,
+            "1000": 0.2036417969514273,
+            "10000": 0.20458140729013494
+          }
+        },
+        "expression_plus_mutation": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.17704061374136,
+            "1": 0.17694936375694317,
+            "10": 0.17610053885684523,
+            "100": 0.1712647323835961,
+            "1000": 0.16762564935292712,
+            "10000": 0.18063252931781473
+          }
+        },
+        "lineage_plus_expression_plus_mutation": {
+          "alpha": 1000,
+          "tuning_rmse": {
+            "0.1": 0.19629473694452373,
+            "1": 0.1962498661376405,
+            "10": 0.19581744654899622,
+            "100": 0.19268557202504438,
+            "1000": 0.1877501622481474,
+            "10000": 0.1956535766110367
+          }
+        }
+      }
+    }
+  }
+}

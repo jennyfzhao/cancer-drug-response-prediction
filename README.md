@@ -1,12 +1,12 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Phase 3 — pathway-informed multi-omics development modeling
+**Status:** Final evaluation protocol locked — holdout evaluation pending
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
 
-The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; core expression modules and targeted mutation models are also evaluated; holdout evaluation remains planned.
+The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; core expression modules and targeted mutation models are also evaluated; the final evaluation protocol is locked and holdout evaluation remains pending.
 
 ## Workflow
 
@@ -18,8 +18,8 @@ flowchart TD
  E -->|Yes| F["Profile response by lineage"]
  E -->|No| G["Revise cohort or screen; log decision"]
  F --> H["Baseline and molecular feature ablations"]
- H --> I["Pathway scores and nonlinear models"]
- I --> J["Held-out lineages and independent screen"]
+ H --> I["Pathway and mutation feature ablations"]
+ I --> J["Lock final models and evaluate internal holdout"]
  J --> K["Interpretation and limitations"]
 ```
 
@@ -29,10 +29,10 @@ flowchart TD
 |---|---|---|
 | 0 | Do the inputs provide sufficient overlapping models? | Complete |
 | 1 | How does response vary by lineage? | Complete |
-| 2 | Do mutation and expression features improve a baseline? | In progress |
-| 3 | Do pathway features explain additional variability? | In progress |
-| 4 | Are nonlinear/interacting features useful? | Planned |
-| 5 | Do predictions generalize to new lineages and a separate screen? | Planned |
+| 2 | Do mutation and expression features improve a baseline? | Complete |
+| 3 | Do pathway features explain additional variability? | Complete |
+| 4 | Are nonlinear/interacting features useful? | Deferred to future work |
+| 5 | Do predictions generalize to new lineages and a separate screen? | External transfer deferred; internal holdout next |
 
 ## Reproduce phase 0
 
@@ -215,3 +215,19 @@ python3 -m unittest discover -s tests
 ```
 
 Reproduce E02a and E03a first to generate the local matched OOF records and panel mapping. E03b verifies raw mutation hashes on repeat runs and keeps all row-level matrices and predictions Git-ignored. No holdout profiles or labels were read.
+
+
+## Final model and evaluation lock (step 14A)
+
+[Locked protocol report](results/final/final_protocol_v1.md) | [Alpha/provenance lock](results/final/final_protocol_v1.json) | [Protocol configuration](config/final_evaluation_v1.json)
+
+We designate **expression-only ridge** as the primary final model, with lineage-only mean as the primary comparator and RMSE as the primary metric. Adding targeted mutations yielded a development RMSE increment of only 0.000308, with a conditional paired uncertainty interval spanning zero. The simpler expression model is selected before holdout evaluation; all earlier feature ablations remain descriptive secondary comparisons.
+
+Final alphas were selected from the fixed six-value grid using five development folds and pooled RMSE (larger alpha breaks ties). The primary expression alpha is 1,000; all model/cohort-specific final parameters and source/code hashes are locked in the JSON. This tuning CV is not an unbiased performance estimate; the earlier nested OOF results remain the development benchmark. The 88 holdout labels and profiles have not been used for model selection.
+
+```bash
+python3 src/lock_final_protocol.py
+python3 -m unittest discover -s tests
+```
+
+The lock fails if its sources, code or results change. Step 14B will fit the fixed-alpha pipelines using development data and save label-free holdout predictions before explicitly reading labels. The evaluation script is prepared and synthetic tests passed, but actual holdout evaluation has not been run. Do not execute it until reviewing and committing the lock. No holdout-based retuning is allowed. Nonlinear models and external/held-out-lineage validation are deferred beyond the current ridge-based study; internal evaluation is not external validation.

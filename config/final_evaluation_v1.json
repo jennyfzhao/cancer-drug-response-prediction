@@ -1,0 +1,16 @@
+{
+  "version": "final_v1",
+  "cohort": "v1",
+  "primary_model": "expression",
+  "primary_comparator": "lineage",
+  "primary_metric": "rmse",
+  "secondary_models": ["mean", "lineage_plus_expression", "modules", "lineage_plus_modules", "mutation", "lineage_plus_mutation", "expression_plus_mutation", "lineage_plus_expression_plus_mutation"],
+  "metrics": ["rmse", "mae", "r2", "spearman"],
+  "sensitivity_minimum_curve_r2": [0.0, 0.5],
+  "final_tuning": "pooled_RMSE_over_five_fixed_development_folds_larger_alpha_breaks_ties",
+  "prediction_clipping": false,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 42,
+  "mutation_coverage": "complete_matched_default_DNA_profiles_and_panel_calls; missing_holdout_profiles_excluded_only_from_mutation_comparisons",
+  "selection_rationale": "Expression-only ridge is the primary model because expression plus targeted mutations reduced development RMSE by only 0.000308 and the conditional paired interval included zero. Secondary models are descriptive ablations, not a new holdout-based selection contest."
+}

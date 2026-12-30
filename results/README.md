@@ -7,3 +7,4 @@
 - [E02a expression regression](expression/e02a_expression.md) compares expression-only and lineage-adjusted ridge models via nested development CV, with paired E01 baselines.
 - [E03a pathway module comparison](pathways/e03a_modules.md) tests five core signaling-component abundance modules with the same nested development folds; mutation integration is reported separately.
 - [E03b matched mutation regression](mutations/e03b_mutations.md) compares targeted hotspot/damaging mutation predictors and expression integration under the same nested CV; includes aggregate source provenance and coverage.
+- [Final evaluation protocol lock](final/final_protocol_v1.md) specifies the primary expression model, fixed final alphas and secondary comparisons. The actual holdout report is not produced until explicit final evaluation.
