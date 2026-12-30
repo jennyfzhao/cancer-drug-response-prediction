@@ -48,3 +48,14 @@
 - Limitation: the split is not lineage-stratified. PatientID describes a shared tissue sample, not necessarily a unique donor. Full-cohort aggregate AUC summaries were observed before splitting; the holdout is internal and partially characterized, though individual outcome values were not used to assign models. Reserve holdout labels for final evaluation and do not reroll the split.
 - Outputs: [protocol](../config/cohort_v1.json), [split audit](../results/audit/split_v1.md), [aggregate JSON](../results/audit/split_v1.json); row-level local files under Git-ignored data/processed/cohort_v1/. No prediction model has been fitted.
 - Next: development-only exploratory response analysis, then group-aware mean and lineage baselines with fixed CV folds.
+
+## 2026-12-30 — Step 10: development-only response EDA
+
+- Command: `python3 src/explore_response.py`; 15 synthetic-data tests passed. Figure dependencies recorded in requirements-eda.txt (Python 3.14.6, Matplotlib 3.11.0, NumPy 2.4.6 tested).
+- Development set: 354 models (349 patient/sample groups). The script verifies the frozen assignment checksum and exact development membership, reads the development label file only, and exports aggregate statistics, not model-specific observations.
+- Findings: median fitted AUC 0.864 (IQR 0.653–1.000), 141/354 (39.8%) at least 0.95 and 128/354 exactly 1. This upper-end concentration motivates continuous regression metrics and later error analysis by response range. No cutoff is interpreted as clinical response.
+- Lineage: among groups with at least five development models, lowest median AUC in skin (0.549, n=27), head and neck (0.627, n=18), bowel (0.645, n=25), and pancreas (0.695, n=23). Five lineages had median AUC of 1.000. These unadjusted descriptive patterns motivate testing a lineage-only baseline rather than claiming tissue-specific causal sensitivity.
+- Curve quality: AUC vs curve-fit R² Spearman ρ = −0.637. Median AUC is 1.000 for the two lowest curve-fit strata, compared with 0.518 for R² ≥0.75 (n=55). This association reinforces the already frozen sensitivity analyses; no curve-fit cutoff added to primary eligibility and no fit-quality predictors.
+- Limitations: results describe development cell lines, not clinical outcomes. Lineages have unequal sample sizes; groups with fewer than five models retain their counts but not AUC summaries (all still included in cohort). IQRs represent observed dispersion, not confidence intervals. Holdout labels were not read.
+- Outputs: [EDA report](../results/eda/development_response.md), aggregate JSON and three figures in results/figures/.
+- Next: fixed-fold mean and lineage-only prediction baselines with out-of-fold metrics, followed by molecular feature models.

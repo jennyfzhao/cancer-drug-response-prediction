@@ -1,7 +1,7 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Phase 1 — frozen cohort and grouped evaluation design
+**Status:** Phase 1 — development-cohort exploratory analysis
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
@@ -28,7 +28,7 @@ flowchart TD
 | Phase | Question | Status |
 |---|---|---|
 | 0 | Do the inputs provide sufficient overlapping models? | Complete |
-| 1 | How does response vary by lineage? | In progress |
+| 1 | How does response vary by lineage? | Complete |
 | 2 | Do mutation and expression features improve a baseline? | Planned |
 | 3 | Do pathway features explain additional variability? | Planned |
 | 4 | Are nonlinear/interacting features useful? | Planned |
@@ -93,3 +93,26 @@ python3 src/freeze_cohort.py
 The primary cohort includes 442 cancer cell lines (436 DepMap patient/sample groups), with no minimum curve-fit R². The fixed, outcome-blind, approximately 80/20 group split contains **354 development models (349 groups)** and **88 holdout models (87 groups)** with zero shared group identifiers. Development uses five fixed group-disjoint CV folds for model selection. The holdout is reserved for evaluation after training choices are finalized. All 21 lineages appear in development; four are absent from the holdout. The fixed split is not lineage-stratified, so performance is not representative of every lineage.
 
 The script verifies raw-file hashes against the feasibility manifest and verifies the frozen assignment checksum on repeat runs. Row-level assignments and labels are generated locally under the Git-ignored `data/processed/cohort_v1/`. Reproduce the assignment from the versioned inputs and protocol, not from an uploaded row-level dataset.
+
+
+## Exploratory response analysis (step 10)
+
+[Development-only EDA report](results/eda/development_response.md) | [Aggregate data](results/eda/development_response.json)
+
+Development set only (354 models). Median fitted AUC was 0.864 (IQR 0.653–1.000); 128/354 models had AUC exactly 1. The pronounced upper-end concentration argues for keeping a continuous endpoint and tracking errors across the response range, rather than imposing an arbitrary binary cutoff.
+
+Among lineages with at least five development models, skin had the lowest median AUC (0.549, n=27), followed by head and neck (0.627, n=18) and bowel (0.645, n=25). Several lineages had median AUC of 1.000. These descriptive comparisons motivate the tissue-of-origin baseline; they do not establish clinical drug efficacy.
+
+![Development-only trametinib response by lineage](results/figures/eda_lineage_response.png)
+
+Curve-fit R² and AUC were negatively associated (Spearman ρ = −0.637), further motivating the already specified curve-quality sensitivity analyses. No holdout outcomes were accessed and no prediction model has been fit.
+
+Reproduce the three figures and tables after step 9:
+
+```bash
+python3 -m pip install -r requirements-eda.txt  # only if needed
+python3 src/explore_response.py
+python3 -m unittest discover -s tests
+```
+
+The plotting script was tested using Python 3.14.6, Matplotlib 3.11.0 and NumPy 2.4.6. Figures and aggregate outputs do not contain cell-line identifiers or per-model response records. Review applicable data terms before sharing.
