@@ -1,5 +1,7 @@
 # Data acquisition
 
+For full raw-data reproduction, download both the original response/expression inputs below and the three [matched mutation inputs](#step-13b-mutation-inputs). For aggregate verification and figure regeneration, no downloads are required. See the [reproduction guide](../docs/reproduce.md).
+
 ## Phase 0 (download manually, unchanged)
 
 1. [DepMap Downloads](https://depmap.org/portal/data_page/?tab=allData) → All Data → DepMap Public → 26Q3. Accept applicable terms if you agree. Save in `data/raw/depmap_26q3/`:

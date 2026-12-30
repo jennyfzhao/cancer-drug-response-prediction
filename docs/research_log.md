@@ -132,3 +132,10 @@
 - Findings: broad expression reduces RMSE relative to lineage by 18.1% in the fixed internal holdout, with the same direction in both prespecified sensitivity cohorts. Compact pathway-component expression modules capture less predictive information; targeted mutations add little to broad expression under this design. These are predictive associations, not pathway-activity measurements, causal biomarkers or clinically validated outcomes.
 - Outputs: [final interpretation](../results/final/interpretation_v1.md), [source checksums and summary](../results/final/interpretation_v1.json), and three final figures in `results/figures/`.
 - Next: portfolio presentation and reproducibility review; no further holdout-based model selection.
+
+## 2026-12-30 — Step 15: final portfolio and reproducibility review
+
+- Reorganized the repository landing page around the research question, locked primary results, study workflow, data types, reproducibility and limitations. Archived the complete previous study narrative in [study report](study_report.md).
+- Added a [reproduction guide](reproduce.md) distinguishing data-free aggregate verification and figure regeneration from raw-data historical reproduction at the pre-holdout lock commit. No modeling or held-out outcome access in this step.
+- Added a standard-library aggregate provenance verifier and synthetic tamper/missing-file checks, plus an aggregate verification check in the GitHub Actions workflow. Verified 21 locked artifacts and six figure-summary source hashes, split/protocol agreement and summary consistency; 42 local tests pass.
+- Reviewed local Markdown links and tracked files; no raw data, processed data, row-level tables or models tracked. No new scientific conclusions, analysis settings or locked reports changed. External validation, nonlinear modeling and a reusable code license remain outside the finalized scope.

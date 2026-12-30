@@ -10,3 +10,4 @@
 - [Final evaluation protocol lock](final/final_protocol_v1.md) specifies the primary expression model, fixed final alphas and secondary comparisons. The protocol was committed before explicit evaluation.
 - [Locked internal holdout evaluation](final/holdout_v1.md) reports primary and secondary models with matched comparisons, conditional bootstrap intervals and sensitivity cohorts. No holdout-based retuning.
 - [Final scientific interpretation](final/interpretation_v1.md) summarizes locked results, paired uncertainty and mutation-panel coverage; figures are generated from aggregate reports only.
+- Run `python src/verify_results.py` from the repository root to verify saved provenance and summary consistency without downloading raw data. See [reproduction guide](../docs/reproduce.md).
