@@ -5,3 +5,4 @@
 - [E01 baseline prediction results](baselines/e01_baselines.md) contain development-only mean and lineage CV benchmarks and prespecified curve-quality sensitivity analyses. Holdout outcomes remain reserved for final evaluation.
 - Individual model records and processed inputs stay local. Share aggregate outputs only after reviewing applicable provider terms.
 - [E02a expression regression](expression/e02a_expression.md) compares expression-only and lineage-adjusted ridge models via nested development CV, with paired E01 baselines.
+- [E03a pathway module comparison](pathways/e03a_modules.md) tests five core signaling-component abundance modules with the same nested development folds; mutation integration is pending source data.

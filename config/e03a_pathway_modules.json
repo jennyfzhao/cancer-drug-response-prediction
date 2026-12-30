@@ -1,0 +1,22 @@
+{
+  "experiment": "E03a",
+  "version": "core_modules_v1",
+  "definition": "Manually defined, Reactome-informed core signaling-component expression modules; not full Reactome gene sets or validated pathway activity signatures.",
+  "modules": {
+    "RAS_RAF": ["KRAS", "NRAS", "HRAS", "ARAF", "BRAF", "RAF1"],
+    "MEK_ERK": ["MAP2K1", "MAP2K2", "MAPK1", "MAPK3"],
+    "PI3K_AKT": ["PIK3CA", "PIK3CB", "PIK3CD", "PIK3R1", "PIK3R2", "PIK3R3", "AKT1", "AKT2", "AKT3"],
+    "MTOR_C1_EFFECTORS": ["MTOR", "RPTOR", "RHEB", "MLST8", "RPS6KB1", "EIF4EBP1"],
+    "PI3K_MTOR_NEGATIVE_REGULATORS": ["PTEN", "TSC1", "TSC2"]
+  },
+  "sources": [
+    {"name": "Reactome RAF/MAP kinase cascade", "stable_id": "R-HSA-5673001", "url": "https://reactome.org/content/detail/R-HSA-5673001"},
+    {"name": "Reactome RAF activation", "stable_id": "R-HSA-5673000", "url": "https://reactome.org/content/detail/R-HSA-5673000"},
+    {"name": "Reactome PI3K/AKT Signaling in Cancer", "stable_id": "R-HSA-2219528", "url": "https://reactome.org/content/detail/R-HSA-2219528"},
+    {"name": "Reactome MTOR signalling", "stable_id": "R-HSA-165159", "url": "https://reactome.org/content/detail/R-HSA-165159"}
+  ],
+  "score": "mean_of_training_gene_z_scores",
+  "alpha_grid": [0.1, 1, 10, 100, 1000, 10000],
+  "outer_folds": 5,
+  "clip_predictions": false
+}

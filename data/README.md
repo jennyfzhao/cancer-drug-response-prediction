@@ -16,9 +16,8 @@ The audit checks SHA-256, size, candidate headers and counts of unique model IDs
 
 ## Later (do not download yet unless needed)
 
-- Same DepMap 26Q3 release: search for the somatic mutation table (historically `OmicsSomaticMutations.csv`) and its release documentation; confirm the exact filename and mutation coverage metadata. A missing variant is not automatically wild type.
 - [GDSC](https://www.cancerrxgene.org/): GDSC2 fitted dose-response table and cell-line details; record exact release, filenames and COSMIC-to-DepMap mapping. Use a separate validation cohort, not a pooled response scale.
-- Pathway signatures: choose a versioned, documented source after coverage is established.
+- Published pathway signatures: may be considered as a separate comparison after the core-component expression module analysis.
 
 ## Provenance
 
@@ -30,3 +29,16 @@ Record download dates, actual releases, exact names and dataset citations in the
 - DepMap mapping guide: https://depmap.org/portal/data_page/
 - Corsello et al. (2020), *Nature Cancer*, DOI: https://doi.org/10.1038/s43018-019-0018-6
 - PRISM dataset: https://doi.org/10.6084/m9.figshare.9393293.v4
+
+
+## Step 13B: mutation inputs
+
+Download the following from the **same DepMap Public 26Q3 release** in [DepMap Downloads](https://depmap.org/portal/data_page/?tab=allData). Review applicable terms before downloading.
+
+Save the original filenames in `data/raw/depmap_26q3/`:
+
+- `OmicsSomaticMutationsMatrixHotspot.csv` — genotyped per-gene hotspot mutation calls (0, 1, 2 as defined by release README; collapse 1/2 to presence only after validating actual matrix semantics).
+- `OmicsSomaticMutationsMatrixDamaging.csv` — genotyped per-gene damaging calls (LikelyLoF-based; same documented coding).
+- `OmicsProfiles.csv` — metadata linking sequencing profiles to model IDs and default profile flags.
+
+These filenames and coding rules are documented in the downloaded 26Q3 README under the Mutations pipeline. Prefer these matrices over the large variant-level MAF-like table for the initial comparison. Once the files are available, audit exact row identifiers, metadata linkage, missing calls and gene coverage; do not interpret missing rows, missing calls or absent gene columns as mutation-negative. Restrict initial modeling to appropriately covered development models and compare E01/E02a on the same rows and folds. Future holdout evaluation must use the same documented coverage policy. Raw data should remain outside Git.

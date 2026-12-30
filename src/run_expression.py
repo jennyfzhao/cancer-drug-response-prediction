@@ -116,30 +116,30 @@ def ridge_predict(prepared, alpha):
     return model.predict(xval)+offset
 
 
-def tune_alphas(x, rows, outer_train, cfg):
+def tune_alphas(x, rows, outer_train, cfg, prepare=prepare_fold, model_names=MODELS):
     """Inner validation uses the remaining fixed outer folds unchanged."""
     folds = sorted({int(rows[i]["cv_fold"]) for i in outer_train})
     if len(folds) != cfg["outer_folds"]-1:
         raise ValueError("Unexpected number of inner folds")
     grid = cfg["alpha_grid"]
-    sums = {m:{a:0.0 for a in grid} for m in MODELS}
+    sums = {m:{a:0.0 for a in grid} for m in model_names}
     total = 0
     for fold in folds:
         train = [i for i in outer_train if int(rows[i]["cv_fold"]) != fold]
         val = [i for i in outer_train if int(rows[i]["cv_fold"]) == fold]
-        prepared, _ = prepare_fold(x,rows,train,val,cfg)
+        prepared, _ = prepare(x,rows,train,val,cfg)
         y = np.array([rows[i]["auc"] for i in val])
         total += len(val)
-        for name in MODELS:
+        for name in model_names:
             for alpha in grid:
                 pred = ridge_predict(prepared[name],alpha)
                 sums[name][alpha] += float(np.sum((y-pred)**2))
     scores = {m:{str(a):math.sqrt(v/total) for a,v in d.items()} for m,d in sums.items()}
-    best = {m:min(grid,key=lambda a:(sums[m][a],-a)) for m in MODELS}
+    best = {m:min(grid,key=lambda a:(sums[m][a],-a)) for m in model_names}
     return best,scores
 
 
-def evaluate(x, rows, cfg, cutoff):
+def evaluate(x, rows, cfg, cutoff, prepare=prepare_fold, model_names=MODELS):
     available = [i for i,r in enumerate(rows) if cutoff is None or
                  (r["curve_r2"] is not None and r["curve_r2"]>=cutoff)]
     folds = range(cfg["outer_folds"])
@@ -149,25 +149,25 @@ def evaluate(x, rows, cfg, cutoff):
     for fold in folds:
         train = [i for i in available if int(rows[i]["cv_fold"]) != fold]
         val = [i for i in available if int(rows[i]["cv_fold"]) == fold]
-        best,scores = tune_alphas(x,rows,train,cfg)
-        prepared,selected = prepare_fold(x,rows,train,val,cfg)
+        best,scores = tune_alphas(x,rows,train,cfg,prepare,model_names)
+        prepared,selected = prepare(x,rows,train,val,cfg)
         selected_counts.update(int(v) for v in selected)
         baseline = fit_predict([rows[i] for i in train],[rows[i] for i in val])
-        pred = {m:ridge_predict(prepared[m],best[m]) for m in MODELS}
+        pred = {m:ridge_predict(prepared[m],best[m]) for m in model_names}
         for j,i in enumerate(val):
-            predictions.append({**baseline[j], **{m:float(pred[m][j]) for m in MODELS}})
+            predictions.append({**baseline[j], **{m:float(pred[m][j]) for m in model_names}})
         y = [rows[i]["auc"] for i in val]
         reports.append({"fold":fold,"train_n":len(train),"validation_n":len(val),
                         "selected_gene_count":len(selected),"alpha":best,"inner_rmse":scores,
-                        "metrics":{m:metrics(y,[float(v) for v in pred[m]]) for m in MODELS}})
+                        "metrics":{m:metrics(y,[float(v) for v in pred[m]]) for m in model_names}})
     if len(predictions)!=len(available) or len({r["ModelID"] for r in predictions})!=len(available):
         raise ValueError("Incomplete or repeated OOF predictions")
     y = [r["auc"] for r in predictions]
-    columns = {"mean":"mean","lineage":"lineage_prediction", **{m:m for m in MODELS}}
+    columns = {"mean":"mean","lineage":"lineage_prediction", **{m:m for m in model_names}}
     pooled = {m:metrics(y,[r[k] for r in predictions]) for m,k in columns.items()}
-    improvement = {m:pooled["lineage"]["rmse"]-pooled[m]["rmse"] for m in MODELS}
+    improvement = {m:pooled["lineage"]["rmse"]-pooled[m]["rmse"] for m in model_names}
     uncertainty = {}
-    for m in MODELS:
+    for m in model_names:
         paired = [{"PatientID":r["PatientID"],"auc":r["auc"],"mean":r["lineage_prediction"],
                    "lineage_prediction":r[m]} for r in predictions]
         uncertainty[m] = paired_bootstrap(paired)
@@ -176,7 +176,7 @@ def evaluate(x, rows, cfg, cutoff):
             "pooled_metrics":pooled,"improvement_over_lineage_rmse":improvement,
             "conditional_paired_bootstrap":uncertainty,"folds":reports,
             "gene_selection_outer_fold_frequency":dict(Counter(selected_counts.values())),
-            "predictions_outside_0_1":{m:sum(not 0<=r[m]<=1 for r in predictions) for m in MODELS}},predictions
+            "predictions_outside_0_1":{m:sum(not 0<=r[m]<=1 for r in predictions) for m in model_names}},predictions
 
 
 def main():

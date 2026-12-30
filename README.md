@@ -1,12 +1,12 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Phase 2 — nested transcriptomic regression
+**Status:** Phase 3 — pathway-informed expression modeling
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
 
-The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; mutation/pathway models and holdout evaluation remain planned.
+The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; core expression modules are also evaluated; mutation models and holdout evaluation remain planned.
 
 ## Workflow
 
@@ -30,7 +30,7 @@ flowchart TD
 | 0 | Do the inputs provide sufficient overlapping models? | Complete |
 | 1 | How does response vary by lineage? | Complete |
 | 2 | Do mutation and expression features improve a baseline? | In progress |
-| 3 | Do pathway features explain additional variability? | Planned |
+| 3 | Do pathway features explain additional variability? | In progress |
 | 4 | Are nonlinear/interacting features useful? | Planned |
 | 5 | Do predictions generalize to new lineages and a separate screen? | Planned |
 
@@ -165,3 +165,27 @@ python3 -m unittest discover -s tests
 ```
 
 The script verifies the source expression and frozen development hashes and checks that E01 benchmark metrics reproduce exactly within numerical tolerance. The matrix and per-model predictions stay local under Git-ignored `data/processed/cohort_v1/e02a/`. Only aggregate data are published.
+
+
+## E03a: core pathway-expression modules (step 13A)
+
+[Module results](results/pathways/e03a_modules.md) | [Aggregate metrics](results/pathways/e03a_modules.json) | [Module definitions and sources](config/e03a_pathway_modules.json)
+
+A fixed Reactome-informed panel of 28 core genes was grouped into five modules covering RAS/RAF, MEK/ERK, PI3K/AKT, mTORC1 effectors and negative regulators (PTEN/TSC1/TSC2). All genes mapped uniquely to the development expression matrix, with zero missing panel entries. The module scores are mean training-standardized transcript abundance, not validated measures of pathway activity or the complete Reactome gene sets. Training-only scores and nested ridge CV follow the same frozen partitions as E02a.
+
+| Predictor | Primary pooled OOF RMSE ↓ | Predictive R² ↑ |
+|---|---:|---:|
+| Global mean | 0.2033 | −0.0088 |
+| Lineage-only | 0.1823 | 0.1888 |
+| Modules-only ridge | 0.1976 | 0.0468 |
+| Lineage + modules ridge | 0.1779 | 0.2275 |
+| Expression-only ridge (E02a) | **0.1558** | **0.4073** |
+
+Lineage plus modules improves RMSE by 0.0044 (2.4%) over lineage alone; conditional paired group-bootstrap interval 0.0003–0.0087. Modules alone are weaker, and expression-wide ridge remains the better predictive benchmark. The module increment is negligible in the strict curve-quality subset. No holdout labels or profiles were used.
+
+```bash
+python3 src/run_pathway_modules.py
+python3 -m unittest discover -s tests
+```
+
+Step 13B (mutation integration) awaits the matching DepMap 26Q3 genotyped hotspot and damaging mutation matrices and profile metadata. See [download instructions](data/README.md#step-13b-mutation-inputs). Do not treat absent variant records as wild type.
