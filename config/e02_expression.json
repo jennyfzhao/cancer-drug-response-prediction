@@ -1,0 +1,12 @@
+{
+  "experiment": "E02a",
+  "cohort_version": "v1",
+  "gene_selection": "highest_training_variance",
+  "max_genes": 1000,
+  "minimum_training_observed_fraction": 0.8,
+  "alpha_grid": [0.1, 1, 10, 100, 1000, 10000],
+  "outer_folds": 5,
+  "inner_folds": "remaining_four_frozen_folds",
+  "tuning_metric": "pooled_inner_RMSE",
+  "clip_predictions": false
+}

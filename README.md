@@ -1,12 +1,12 @@
 # Pathway-informed prediction of cancer drug response
 
 **Author:** Jenny Zhao  
-**Status:** Phase 2 — development cross-validation benchmarks
+**Status:** Phase 2 — nested transcriptomic regression
 
 ## Research question
 Can basal gene expression, oncogenic alterations and pathway-level features explain variation in cancer cell-line sensitivity to MEK inhibition beyond tissue of origin?
 
-The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC and initial development-only prediction benchmarks are complete; molecular prediction and holdout evaluation remain planned.
+The initial compound is **trametinib**. MAPK and PI3K–AKT–mTOR are the prespecified pathways of interest. Feasibility, cohort QC, baseline prediction and nested transcriptomic regression are complete; mutation/pathway models and holdout evaluation remain planned.
 
 ## Workflow
 
@@ -139,3 +139,29 @@ python3 -m unittest discover -s tests
 ```
 
 The baseline uses only the Python standard library. Per-model OOF predictions are saved locally under Git-ignored `data/processed/cohort_v1/e01/` to enable matched comparisons against later molecular models.
+
+
+## E02a: basal gene expression regression (step 12)
+
+[Expression results](results/expression/e02a_expression.md) | [Aggregate metrics](results/expression/e02a_expression.json) | [Versioned protocol](config/e02_expression.json)
+
+Joined all 354 development models to their unique representative DepMap RNA-seq profiles, yielding 19,218 protein-coding gene features (zero missing entries). Within each training fold, rank genes by variance, select up to 1,000, median-impute where necessary, scale expression and fit ridge regression. Alpha is tuned in four inner grouped folds, with the original five outer folds reserved for evaluation. The lineage-adjusted model centers expression and AUC by training-lineage means, fits residuals and adds the lineage mean back. Neither model uses curve-fit R² as a feature. No holdout labels or profiles were used.
+
+| Model | Nested / fixed-fold OOF RMSE ↓ | MAE ↓ | Predictive R² ↑ | Spearman ↑ |
+|---|---:|---:|---:|---:|
+| Global mean (E01) | 0.2033 | 0.1766 | −0.0088 | −0.1151 |
+| Lineage mean (E01) | 0.1823 | 0.1459 | 0.1888 | 0.4091 |
+| Expression-only ridge | **0.1558** | **0.1234** | **0.4073** | **0.6377** |
+| Lineage-adjusted expression ridge | 0.1606 | 0.1272 | 0.3703 | 0.6029 |
+
+Expression-only reduced primary RMSE by 14.5% relative to the lineage baseline. Lineage-adjusted expression reduced RMSE by 11.9%, suggesting incremental within-lineage signal, not proof of independent or causal gene effects. Both models improved over lineage alone on the prespecified curve-fit subsets, with expression-only performing best by RMSE. These are internal nested-CV estimates; holdout evaluation is still pending.
+
+Reproduce in an environment compatible with the tested Python 3.14.6 dependency versions:
+
+```bash
+python3 -m pip install -r requirements-ml.txt   # only if dependencies are missing
+python3 src/run_expression.py
+python3 -m unittest discover -s tests
+```
+
+The script verifies the source expression and frozen development hashes and checks that E01 benchmark metrics reproduce exactly within numerical tolerance. The matrix and per-model predictions stay local under Git-ignored `data/processed/cohort_v1/e02a/`. Only aggregate data are published.

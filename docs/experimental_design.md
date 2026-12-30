@@ -54,3 +54,13 @@ Use group-aware splitting if repeated observations per model or linked patient; 
 - Later transfer tests: explicitly separate held-out-lineage evaluation and external GDSC validation from internal holdout performance. HTS002 is a paired technical sensitivity analysis, not independent validation.
 
 See [versioned protocol](../config/cohort_v1.json) and [split report](../results/audit/split_v1.md). Any change to eligibility, split assignment or outcome definition after v1 requires a new version and explanation; do not silently overwrite the frozen split.
+
+
+## E02a expression protocol (step 12)
+
+- Versioned configuration: [e02_expression.json](../config/e02_expression.json). Use basal protein-coding log-transformed TPM and the default representative profile. Exact ModelID join to the frozen development roster; no holdout profiles or outcomes loaded for E02a.
+- Primary features: choose up to 1,000 highest variance genes with at least 80% observed values and positive variance within each training fold. Impute missing selected-gene values using training medians and standardize using training statistics; no second logarithmic transformation. Deterministic column order breaks variance ties. Do not select genes globally or by validation response.
+- Expression-only ridge: center expression and response by global training means, scale centered expression, fit L2-regularized regression without an additional intercept and add the mean response back.
+- Lineage-adjusted expression ridge: center expression and response within training lineage and scale the centered expression, then fit ridge residuals; add the corresponding training lineage mean back. This uses unpenalized lineage-specific intercepts for seen lineages, global training means for unseen lineages. It differs from including penalized one-hot lineage indicators.
+- Nested tuning: for each frozen outer development fold, use the four remaining folds for inner tuning of alpha ∈ {0.1, 1, 10, 100, 1000, 10000}; select minimum pooled inner RMSE (larger alpha breaks ties). Refit all preprocessing and the model on the full outer training set. No clipping. Pool exactly one prediction per outer-validation model. Prespecified sensitivity subsets use the same nested assignments.
+- Compare the identical global and lineage mean baselines from E01; validate their metrics against the previous report. Conditional paired group bootstrap provides uncertainty around fixed OOF RMSE/MAE differences; no claim to full refitting uncertainty. Record selected alpha, fold metrics and retained features per fold; no holdout evaluation until the final protocol is locked.
