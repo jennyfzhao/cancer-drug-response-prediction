@@ -1,0 +1,99 @@
+{
+  "note": "Aggregate screen audit; not a trained model or final QC cohort.",
+  "screens": {
+    "HTS002": {
+      "drug_rows": 474,
+      "excluded_missing_ACH_failed_STR_or_nonfinite": 8,
+      "unique_STR_pass_finite_models": 466,
+      "with_expression_and_metadata": 464,
+      "auc": {
+        "n": 466,
+        "min": 0.35348109559668,
+        "median": 0.731135199156492,
+        "max": 2.37395642604581
+      },
+      "r2": {
+        "n": 466,
+        "min": -0.399394324063684,
+        "median": 0.49185233313947696,
+        "max": 0.935183083651209
+      },
+      "lineages": {
+        "Lung": 88,
+        "Skin": 40,
+        "Esophagus/Stomach": 38,
+        "CNS/Brain": 33,
+        "Pancreas": 31,
+        "Ovary/Fallopian Tube": 29,
+        "Bowel": 26,
+        "Uterus": 23,
+        "Bladder/Urinary Tract": 23,
+        "Breast": 22,
+        "Head and Neck": 22,
+        "Kidney": 19,
+        "Liver": 17,
+        "Bone": 12,
+        "Pleura": 9,
+        "Thyroid": 8,
+        "Soft Tissue": 7,
+        "Biliary Tract": 6,
+        "Peripheral Nervous System": 5,
+        "Prostate": 4,
+        "Ampulla of Vater": 1,
+        "Fibroblast": 1
+      },
+      "patients_with_multiple_models": 7,
+      "models_missing_patient_ID": 0
+    },
+    "MTS010": {
+      "drug_rows": 449,
+      "excluded_missing_ACH_failed_STR_or_nonfinite": 4,
+      "unique_STR_pass_finite_models": 445,
+      "with_expression_and_metadata": 443,
+      "auc": {
+        "n": 445,
+        "min": 0.2926840220455772,
+        "median": 0.8637559696059468,
+        "max": 1.0
+      },
+      "r2": {
+        "n": 445,
+        "min": -0.4407312498461926,
+        "median": 0.38668411066285213,
+        "max": 0.9732115151729483
+      },
+      "lineages": {
+        "Lung": 89,
+        "Skin": 36,
+        "Esophagus/Stomach": 36,
+        "CNS/Brain": 32,
+        "Pancreas": 30,
+        "Bowel": 25,
+        "Ovary/Fallopian Tube": 24,
+        "Bladder/Urinary Tract": 23,
+        "Head and Neck": 22,
+        "Uterus": 21,
+        "Breast": 21,
+        "Kidney": 17,
+        "Liver": 16,
+        "Thyroid": 9,
+        "Bone": 9,
+        "Pleura": 9,
+        "Soft Tissue": 7,
+        "Biliary Tract": 6,
+        "Peripheral Nervous System": 5,
+        "Prostate": 4,
+        "Ampulla of Vater": 1,
+        "Fibroblast": 1
+      },
+      "patients_with_multiple_models": 6,
+      "models_missing_patient_ID": 0
+    }
+  },
+  "paired_screen_comparison": {
+    "paired_models": 433,
+    "median_absolute_auc_difference": 0.1162280347238297,
+    "spearman": 0.7897950289564969,
+    "median_signed_difference_MTS010_minus_HTS002": 0.08315069623061327
+  }
+}

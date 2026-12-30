@@ -48,3 +48,22 @@ The script writes a file manifest and an aggregate feasibility report to `result
 Raw input files, model weights and processed matrices are excluded from Git. No clinical predictions are intended: the outcome measures in vitro cell-line response, not patient outcomes.
 
 Synthetic-data checks also run in GitHub Actions on pushes and pull requests. They require no restricted datasets.
+
+## Phase 0 findings (preliminary)
+
+```mermaid
+flowchart TD
+ A["923 trametinib response rows"] --> B["478 distinct models with finite AUC and ACH ID"]
+ B --> C["476 with metadata and default expression"]
+ B --> D["433 models measured in both screens"]
+ D --> E["MTS010: provider-recommended technical redo"]
+ E --> F["443 STR-passing models with metadata and default expression"]
+ F --> G["Next: curve fit QC and cancer-model eligibility"]
+```
+
+The recommended redo has sufficient preliminary coverage, but the cohort is not yet finalized. See [feasibility](results/audit/feasibility.md), [screen comparison](results/audit/screen_comparison.md), and the [research log](docs/research_log.md). Reproduce both audits with:
+
+```bash
+python3 src/audit_inputs.py
+python3 src/audit_screens.py
+```

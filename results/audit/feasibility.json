@@ -1,0 +1,38 @@
+{
+  "status": "feasibility estimates only; duplicate/QC decisions pending",
+  "metadata": {
+    "id_column": "ModelID",
+    "default_profile_flag": null,
+    "header_column_count": 48,
+    "models_with_multiple_rows": 0
+  },
+  "expression": {
+    "id_column": "ModelID",
+    "default_profile_flag": "IsDefaultEntryForModel",
+    "header_column_count": 19224,
+    "models_with_multiple_rows": 0
+  },
+  "response": {
+    "drug": "trametinib",
+    "matching_rows": 923,
+    "finite_auc_rows": 923,
+    "rows_with_finite_auc_and_ACH": 911,
+    "models_with_multiple_curves": 433,
+    "screen_row_counts": {
+      "HTS002": 474,
+      "MTS010": 449
+    },
+    "compound_row_counts": {
+      "BRD-K12343256-001-08-9": 474,
+      "BRD-K12343256-001-14-7": 449
+    },
+    "id_column": "depmap_id",
+    "drug_column": "name",
+    "endpoint_column": "auc"
+  },
+  "cohort_counts": {
+    "PRISM models with finite trametinib AUC": 478,
+    "Also in DepMap metadata": 478,
+    "Also in selected expression profiles": 476
+  }
+}
