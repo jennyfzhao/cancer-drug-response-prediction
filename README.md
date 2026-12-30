@@ -67,3 +67,14 @@ The recommended redo has sufficient preliminary coverage, but the cohort is not 
 python3 src/audit_inputs.py
 python3 src/audit_screens.py
 ```
+
+## Candidate-cohort quality audit (step 8)
+
+```bash
+python3 -m unittest discover -s tests
+python3 src/audit_cohort.py
+```
+
+[QC report](results/audit/cohort_qc.md) | [Aggregate JSON](results/audit/cohort_qc.json)
+
+Of 445 MTS010 screen-eligible models, 442 remain after requiring a unique default expression profile, excluding explicitly non-cancerous or non-cell-line models, and checking disease, lineage, model-type and engineering annotations. Four cancer-annotated models use custom DepMap model types without OncoTree codes and remain provisional candidates. No curve-fit cutoff is imposed: requiring curve R² ≥ 0.5 would retain only 179/442 models and materially shift the fitted AUC distribution (median 0.864 to 0.635). The next step is to freeze the eligibility and grouped evaluation protocol and profile the response distribution. This is exploratory QC, not predictive performance.

@@ -28,3 +28,14 @@
 - Cohort contains uneven lineages (e.g. lung 89, skin 36, pancreas 30). Six known patient IDs have multiple models in the MTS010 overlap; use patient-aware grouping when possible. Verify which lineages represent cancer models before eligibility is finalized.
 - Outputs: [feasibility](../results/audit/feasibility.md) and [screen comparison](../results/audit/screen_comparison.md).
 - Next: investigate response distributions, fit-quality flags and cancer-model eligibility, then define cohort and split strategy before modeling.
+
+## 2026-12-30 — Step 8: candidate cohort and curve-fit QC
+
+- Command: `python3 src/audit_cohort.py`; synthetic checks: `python3 -m unittest discover -s tests` (8 passed).
+- Inputs and screen: same release files and MTS010 preference as the phase 0 audit.
+- Candidate eligibility: require exactly one default expression profile, model metadata, cell-line type, nonblank disease/lineage/DepMap model type, no explicitly non-cancerous disease or annotated engineering. Missing OncoTree code alone does not exclude a model because the DepMap README permits custom model types.
+- Observed: 445 STR-passing finite-AUC MTS010 models before metadata/expression QC; 2 missing or nonunique default expression profiles and 1 explicitly non-cancerous fibroblast excluded; 442 provisional cancer cell-line candidates across 21 lineages. Four models with missing OncoTree codes have explicit cancer-related disease annotations (two Rhabdoid Cancer and two SMARCA4-deficient undifferentiated tumor). All candidates have a patient identifier; six identifiers are shared by multiple models.
+- Response: fitted AUC median 0.864 (Q1 0.655, Q3 1.000); curve-fit R² median 0.386 (Q1 0.094, Q3 0.645). No missing R², but the supplied parameter file does not contain the convergence column described in its README.
+- Sensitivity: minimum curve R² of 0, 0.25, 0.50 and 0.75 retains 388, 272, 179 and 68 models respectively. Median AUC shifts toward lower values as filtering becomes stricter. Thus thresholding is potentially selection-biased rather than a neutral QC operation. These cutoffs were explored descriptively, not chosen using predictive performance.
+- Decision pending: recommend retaining all 442 candidates for the main endpoint analysis and prespecifying fit-threshold sensitivity analyses, subject to confirming source endpoint interpretation and eligibility before freezing grouped splits. Shared patient/sample identifiers must stay within a single split.
+- Outputs: [QC audit](../results/audit/cohort_qc.md) and [aggregate JSON](../results/audit/cohort_qc.json). No model-level data are exported. No predictive model has been fitted.

@@ -1,0 +1,199 @@
+{
+  "screen": "MTS010",
+  "screen_eligible_models_before_metadata_qc": 445,
+  "exclusions_first_reason": {
+    "missing_or_nonunique_default_expression": 2,
+    "non_cancerous": 1
+  },
+  "candidate_models": 442,
+  "lineage_counts": {
+    "Ampulla of Vater": 1,
+    "Biliary Tract": 6,
+    "Bladder/Urinary Tract": 23,
+    "Bone": 9,
+    "Bowel": 25,
+    "Breast": 21,
+    "CNS/Brain": 32,
+    "Esophagus/Stomach": 36,
+    "Head and Neck": 22,
+    "Kidney": 17,
+    "Liver": 16,
+    "Lung": 89,
+    "Ovary/Fallopian Tube": 24,
+    "Pancreas": 30,
+    "Peripheral Nervous System": 5,
+    "Pleura": 9,
+    "Prostate": 4,
+    "Skin": 36,
+    "Soft Tissue": 7,
+    "Thyroid": 9,
+    "Uterus": 21
+  },
+  "candidate_annotations_without_oncotree_code": {
+    "Rhabdoid Cancer": 2,
+    "SMARCA4-deficient undifferentiated tumor": 2
+  },
+  "models_missing_patient_id": 0,
+  "patient_ids_with_multiple_models": 6,
+  "curve_r2": {
+    "n": 442,
+    "minimum": -0.4407312498461926,
+    "q1": 0.09406364856474905,
+    "median": 0.3856983916716176,
+    "q3": 0.6446718496142385,
+    "maximum": 0.9732115151729483
+  },
+  "missing_curve_r2": 0,
+  "auc": {
+    "n": 442,
+    "minimum": 0.2926840220455772,
+    "q1": 0.6549543751016401,
+    "median": 0.8638322120506575,
+    "q3": 1.0,
+    "maximum": 1.0
+  },
+  "fit_threshold_sensitivity": [
+    {
+      "minimum_curve_r2": 0,
+      "models_retained": 388,
+      "fraction_retained": 0.8778280542986425,
+      "lineages_retained": 21,
+      "lineage_counts": {
+        "Ampulla of Vater": 1,
+        "Biliary Tract": 5,
+        "Bladder/Urinary Tract": 21,
+        "Bone": 6,
+        "Bowel": 22,
+        "Breast": 21,
+        "CNS/Brain": 23,
+        "Esophagus/Stomach": 29,
+        "Head and Neck": 20,
+        "Kidney": 17,
+        "Liver": 14,
+        "Lung": 79,
+        "Ovary/Fallopian Tube": 18,
+        "Pancreas": 30,
+        "Peripheral Nervous System": 5,
+        "Pleura": 7,
+        "Prostate": 4,
+        "Skin": 35,
+        "Soft Tissue": 7,
+        "Thyroid": 8,
+        "Uterus": 16
+      },
+      "auc": {
+        "n": 388,
+        "minimum": 0.2926840220455772,
+        "q1": 0.6200414620719584,
+        "median": 0.8300279027385352,
+        "q3": 1.0,
+        "maximum": 1.0
+      }
+    },
+    {
+      "minimum_curve_r2": 0.25,
+      "models_retained": 272,
+      "fraction_retained": 0.6153846153846154,
+      "lineages_retained": 21,
+      "lineage_counts": {
+        "Ampulla of Vater": 1,
+        "Biliary Tract": 4,
+        "Bladder/Urinary Tract": 14,
+        "Bone": 4,
+        "Bowel": 18,
+        "Breast": 14,
+        "CNS/Brain": 10,
+        "Esophagus/Stomach": 19,
+        "Head and Neck": 19,
+        "Kidney": 12,
+        "Liver": 11,
+        "Lung": 50,
+        "Ovary/Fallopian Tube": 10,
+        "Pancreas": 24,
+        "Peripheral Nervous System": 3,
+        "Pleura": 6,
+        "Prostate": 4,
+        "Skin": 29,
+        "Soft Tissue": 6,
+        "Thyroid": 5,
+        "Uterus": 9
+      },
+      "auc": {
+        "n": 272,
+        "minimum": 0.2926840220455772,
+        "q1": 0.5580713907196361,
+        "median": 0.7097766264307647,
+        "q3": 0.8814114152135366,
+        "maximum": 1.0
+      }
+    },
+    {
+      "minimum_curve_r2": 0.5,
+      "models_retained": 179,
+      "fraction_retained": 0.40497737556561086,
+      "lineages_retained": 21,
+      "lineage_counts": {
+        "Ampulla of Vater": 1,
+        "Biliary Tract": 3,
+        "Bladder/Urinary Tract": 11,
+        "Bone": 2,
+        "Bowel": 15,
+        "Breast": 10,
+        "CNS/Brain": 4,
+        "Esophagus/Stomach": 14,
+        "Head and Neck": 15,
+        "Kidney": 6,
+        "Liver": 6,
+        "Lung": 29,
+        "Ovary/Fallopian Tube": 4,
+        "Pancreas": 21,
+        "Peripheral Nervous System": 3,
+        "Pleura": 3,
+        "Prostate": 2,
+        "Skin": 20,
+        "Soft Tissue": 3,
+        "Thyroid": 3,
+        "Uterus": 4
+      },
+      "auc": {
+        "n": 179,
+        "minimum": 0.2926840220455772,
+        "q1": 0.5085299103301513,
+        "median": 0.6354756915934955,
+        "q3": 0.7737421388321171,
+        "maximum": 1.0
+      }
+    },
+    {
+      "minimum_curve_r2": 0.75,
+      "models_retained": 68,
+      "fraction_retained": 0.15384615384615385,
+      "lineages_retained": 15,
+      "lineage_counts": {
+        "Biliary Tract": 1,
+        "Bladder/Urinary Tract": 5,
+        "Bowel": 7,
+        "Breast": 3,
+        "CNS/Brain": 2,
+        "Esophagus/Stomach": 6,
+        "Head and Neck": 10,
+        "Kidney": 1,
+        "Liver": 1,
+        "Lung": 9,
+        "Ovary/Fallopian Tube": 1,
+        "Pancreas": 8,
+        "Skin": 10,
+        "Thyroid": 2,
+        "Uterus": 2
+      },
+      "auc": {
+        "n": 68,
+        "minimum": 0.30032425183447536,
+        "q1": 0.4214773929703418,
+        "median": 0.5259267714719918,
+        "q3": 0.665668184175791,
+        "maximum": 1.0
+      }
+    }
+  ]
+}
